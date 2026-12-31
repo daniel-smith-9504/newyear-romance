@@ -1,0 +1,2038 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="gold">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>2027 名字烟花 · 跨年情书</title>
+<meta name="description" content="2027 跨年专属烟花与互动情书免费在线生成器：输入对方名字在夜空炸出名字烟花、带2027跨年实时倒计时与点不到的逃跑表白按钮，10秒生成专属链接发给TA。" />
+<meta name="keywords" content="2027跨年烟花,跨年倒计时网页,跨年表白网页,名字烟花,HTML5烟花,逃跑按钮表白,免费在线生成" />
+<meta property="og:title" content="为你准备了一场 2027 跨年专属烟花 🎆" />
+<meta property="og:description" content="点开看看夜空里写着谁的名字 · 2027 跨年倒计时与秘密信件" />
+<style>
+  :root,
+  [data-theme="gold"] {
+    --sky-0: #040714;
+    --sky-1: #0a122c;
+    --sky-2: #171f42;
+    --accent: #fde68a;
+    --accent-2: #f59e0b;
+    --glow: rgba(251, 191, 36, 0.34);
+    --surface: rgba(10, 16, 36, 0.84);
+    --surface-solid: #0c142c;
+    --border: rgba(253, 230, 138, 0.28);
+    --text: #fff9ec;
+    --muted: rgba(254, 243, 199, 0.72);
+    --btn-bg: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+    --btn-fg: #241302;
+    --spark-colors: #fde68a,#fbbf24,#fb923c,#fff7ed,#f472b6,#38bdf8;
+  }
+
+  [data-theme="sakura"] {
+    --sky-0: #110619;
+    --sky-1: #230d34;
+    --sky-2: #3e1749;
+    --accent: #fbcfe8;
+    --accent-2: #ec4899;
+    --glow: rgba(244, 114, 182, 0.36);
+    --surface: rgba(28, 11, 41, 0.86);
+    --surface-solid: #1e0b2e;
+    --border: rgba(251, 207, 232, 0.30);
+    --text: #fff2f8;
+    --muted: rgba(251, 207, 232, 0.76);
+    --btn-bg: linear-gradient(135deg, #fbcfe8 0%, #ec4899 100%);
+    --btn-fg: #31061c;
+    --spark-colors: #fbcfe8,#f472b6,#fb7185,#fde68a,#e879f9,#ffffff;
+  }
+
+  [data-theme="aurora"] {
+    --sky-0: #020d19;
+    --sky-1: #071e35;
+    --sky-2: #0d344e;
+    --accent: #a5f3fc;
+    --accent-2: #38bdf8;
+    --glow: rgba(56, 189, 248, 0.34);
+    --surface: rgba(5, 22, 39, 0.86);
+    --surface-solid: #061b30;
+    --border: rgba(165, 243, 252, 0.28);
+    --text: #ecfeff;
+    --muted: rgba(186, 230, 253, 0.76);
+    --btn-bg: linear-gradient(135deg, #a5f3fc 0%, #38bdf8 100%);
+    --btn-fg: #041e2f;
+    --spark-colors: #a5f3fc,#38bdf8,#34d399,#fde68a,#c4b5fd,#ffffff;
+  }
+
+  [data-theme="crimson"] {
+    --sky-0: #160409;
+    --sky-1: #2b0912;
+    --sky-2: #4a121f;
+    --accent: #fde047;
+    --accent-2: #ef4444;
+    --glow: rgba(239, 68, 68, 0.36);
+    --surface: rgba(34, 8, 15, 0.88);
+    --surface-solid: #260811;
+    --border: rgba(253, 224, 71, 0.30);
+    --text: #fff7ed;
+    --muted: rgba(254, 215, 170, 0.78);
+    --btn-bg: linear-gradient(135deg, #fde047 0%, #f97316 100%);
+    --btn-fg: #2b0904;
+    --spark-colors: #fde047,#fb923c,#ef4444,#fda4af,#fffbeb,#facc15;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--sky-0); color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #sky {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: manipulation; cursor: pointer;
+    z-index: 1;
+  }
+
+  /* Soft atmospheric vignette */
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: radial-gradient(circle at 50% 38%, transparent 35%, rgba(2, 4, 12, 0.45) 100%);
+  }
+
+  /* ================= ENVELOPE GATE ================= */
+  .gate {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 30%, rgba(23, 31, 66, 0.74), rgba(4, 7, 20, 0.94));
+    backdrop-filter: blur(8px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .gate.hidden {
+    opacity: 0; pointer-events: none; transform: scale(1.04);
+  }
+  .envelope-card {
+    width: 100%; max-width: 390px;
+    background: linear-gradient(165deg, rgba(255, 252, 244, 0.10), rgba(10, 16, 36, 0.88));
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 34px 26px 28px;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 50px var(--glow);
+    position: relative;
+    overflow: hidden;
+  }
+  .envelope-card::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 26px;
+    padding: 1px; background: linear-gradient(135deg, var(--accent), transparent 55%, var(--accent-2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; opacity: 0.6;
+  }
+  .seal {
+    width: 72px; height: 72px; margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900;
+    box-shadow: 0 0 28px var(--glow), inset 0 2px 6px rgba(255,255,255,0.55);
+    animation: floatSlow 2.8s ease-in-out infinite;
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .gate-tag {
+    font-size: 12px; letter-spacing: 2.5px; color: var(--accent);
+    text-transform: uppercase; opacity: 0.9; font-weight: 700;
+  }
+  .gate-to {
+    margin-top: 12px; font-size: 28px; font-weight: 900;
+    letter-spacing: 1px; line-height: 1.3;
+    text-shadow: 0 2px 18px var(--glow);
+  }
+  .gate-sub {
+    margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.65;
+  }
+  .gate-from {
+    margin-top: 14px; display: inline-block;
+    padding: 5px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px; color: var(--accent); font-weight: 600;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: none; border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-size: 16px; font-weight: 800; letter-spacing: 0.5px;
+    padding: 14px 28px; cursor: pointer;
+    box-shadow: 0 10px 28px var(--glow);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .btn-primary:active { transform: scale(0.96); filter: brightness(0.95); }
+  .gate-btn { width: 100%; margin-top: 24px; }
+  .gate-alt {
+    margin-top: 14px; background: none; border: none;
+    color: var(--muted); font-size: 13px; cursor: pointer;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  /* ================= TOP HUD ================= */
+  .hud-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    padding: max(16px, env(safe-area-inset-top)) 16px 8px;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none; text-align: center;
+  }
+  .top-row {
+    width: 100%; max-width: 560px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: auto;
+  }
+  .badge-to {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    backdrop-filter: blur(10px);
+    max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--accent); font-size: 16px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .hud-title {
+    margin-top: 10px;
+    font-size: clamp(24px, 6vw, 40px);
+    font-weight: 900; letter-spacing: 2px;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7), 0 0 22px var(--glow);
+  }
+  .countdown {
+    margin-top: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .cd-unit {
+    min-width: 56px; padding: 6px 8px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .cd-num {
+    font-size: 20px; font-weight: 900; color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height: 1.1;
+  }
+  .cd-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .cd-arrived {
+    padding: 8px 18px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 14px; font-weight: 800; color: var(--accent);
+    box-shadow: 0 0 24px var(--glow);
+  }
+  .tap-tip {
+    margin-top: 8px; font-size: 12px; color: var(--muted);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+
+  /* Promise stamp when user taps YES */
+  .promise-banner {
+    position: fixed; top: 50%; left: 50%; z-index: 25;
+    transform: translate(-50%, -50%) scale(0.85);
+    padding: 18px 26px; border-radius: 20px;
+    background: var(--surface); border: 1.5px solid var(--accent);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.65), 0 0 40px var(--glow);
+    text-align: center; opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.22,1,.36,1);
+    max-width: 86vw;
+  }
+  .promise-banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .promise-banner h3 { font-size: 20px; font-weight: 900; color: var(--accent); }
+  .promise-banner p { margin-top: 6px; font-size: 13px; color: var(--text); opacity: 0.9; }
+
+  /* ================= BOTTOM BAR ================= */
+  .dock {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 20;
+    width: calc(100% - 24px); max-width: 460px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .dock-row {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .dock-btn {
+    flex: 1; min-height: 44px; padding: 0 9px;
+    border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+    backdrop-filter: blur(12px);
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.14s ease, border-color 0.2s ease;
+  }
+  .dock-btn:active { transform: scale(0.95); }
+  .dock-btn.accent {
+    background: var(--btn-bg); color: var(--btn-fg); border-color: transparent;
+    font-weight: 800; box-shadow: 0 6px 20px var(--glow);
+  }
+  .viral-strip {
+    display: block; width: 100%; text-align: center; line-height: 1.45;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.46); border: 1px solid rgba(255,255,255,0.12);
+    font-size: 11px; color: var(--muted); cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  .viral-strip strong { color: var(--accent); font-weight: 700; }
+
+  /* ================= MODALS ================= */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(3, 6, 16, 0.72); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface-solid);
+    border: 1px solid var(--border); border-radius: 24px;
+    padding: 24px 22px 22px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 34px var(--glow);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06); color: var(--muted);
+    font-size: 18px; cursor: pointer;
+  }
+
+  /* Letter styling */
+  .letter-head {
+    font-size: 13px; color: var(--accent); letter-spacing: 1.5px; font-weight: 700;
+  }
+  .letter-to {
+    margin-top: 6px; font-size: 22px; font-weight: 900; color: var(--text);
+  }
+  .letter-body {
+    margin-top: 16px; padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 15px; line-height: 1.85; color: var(--text);
+    white-space: pre-wrap; min-height: 96px;
+    user-select: text;
+  }
+  .letter-sign {
+    margin-top: 12px; text-align: right; font-size: 14px;
+    color: var(--accent); font-weight: 700;
+  }
+  .question-box {
+    margin-top: 18px; padding: 16px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px dashed var(--border);
+    text-align: center;
+  }
+  .question-text {
+    font-size: 16px; font-weight: 800; color: var(--accent); line-height: 1.5;
+  }
+  .question-arena {
+    margin-top: 14px; position: relative; min-height: 62px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .q-yes {
+    border: none; border-radius: 999px; padding: 11px 24px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-size: 15px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 8px 22px var(--glow);
+    transition: transform 0.16s ease;
+  }
+  .q-yes:active { transform: scale(0.95); }
+  .q-no {
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+    padding: 10px 18px; background: rgba(255,255,255,0.06);
+    color: var(--muted); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: transform 0.2s cubic-bezier(.22,1,.36,1), opacity 0.2s ease;
+    position: relative;
+  }
+  .q-result {
+    margin-top: 12px; font-size: 13px; color: var(--accent); font-weight: 700;
+    min-height: 20px;
+  }
+
+  /* Studio / Generator styling */
+  .studio-title { font-size: 19px; font-weight: 900; color: var(--text); padding-right: 34px; }
+  .studio-sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  .presets {
+    margin-top: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .preset-btn {
+    padding: 8px 4px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.05); color: var(--text);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .preset-btn.active {
+    border-color: var(--accent); background: rgba(253, 230, 138, 0.14); color: var(--accent);
+  }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; align-items: end; }
+  .field { margin-top: 10px; }
+  .field label {
+    display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600;
+  }
+  .field input, .field textarea {
+    width: 100%; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(0, 0, 0, 0.34); color: var(--text);
+    font-size: 14px; padding: 10px 12px; outline: none; font-family: inherit;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--accent); }
+  .field textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
+  .themes { display: flex; gap: 8px; margin-top: 6px; }
+  .theme-chip {
+    flex: 1; padding: 8px 6px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05); color: var(--text);
+    font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .theme-chip.active { border-color: var(--accent); color: var(--accent); background: rgba(255,255,255,0.12); }
+  .toggle-row {
+    margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 12px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+    font-size: 13px; color: var(--text);
+  }
+  .toggle-row input { width: 18px; height: 18px; accent-color: var(--accent-2); }
+
+  .share-box {
+    margin-top: 14px; padding: 14px; border-radius: 14px;
+    background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(52, 211, 153, 0.34);
+    display: none;
+  }
+  .share-box.show { display: block; }
+  .share-url {
+    width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.12);
+    color: #a7f3d0; font-size: 12px; word-break: break-all;
+    max-height: 64px; overflow-y: auto; user-select: text;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .btn-sm {
+    flex: 1; padding: 10px 12px; border-radius: 10px; border: none;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .btn-copy { background: #10b981; color: #022c22; }
+  .btn-preview { background: rgba(255,255,255,0.12); color: var(--text); border: 1px solid rgba(255,255,255,0.18); }
+  .btn-poster {
+    flex: 1 1 100%; background: var(--btn-bg); color: var(--btn-fg);
+    box-shadow: 0 6px 18px var(--glow);
+  }
+
+  /* Poster modal */
+  .poster-preview-wrap {
+    margin-top: 12px; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--sky-0);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px var(--glow);
+    user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default;
+  }
+  .poster-img {
+    display: block; width: 100%; height: auto;
+    user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default;
+  }
+  .modal-backdrop.open .poster-img,
+  .modal-backdrop.open .tip-qr-img {
+    pointer-events: auto;
+  }
+  .poster-hint {
+    margin-top: 10px; text-align: center;
+    font-size: 12px; font-weight: 700; color: var(--accent);
+  }
+  .poster-actions {
+    margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .poster-dl-btn { width: 100%; padding: 12px 20px; font-size: 15px; }
+
+  /* Upgrade / Monetization card */
+  .pro-card {
+    margin-top: 16px; padding: 14px 15px; border-radius: 16px;
+    background: linear-gradient(145deg, rgba(253, 230, 138, 0.12), rgba(245, 158, 11, 0.06));
+    border: 1px solid rgba(253, 230, 138, 0.36);
+  }
+  .pro-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; font-weight: 900; color: var(--accent);
+  }
+  .pro-price {
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; margin-left: 8px;
+    background: var(--btn-bg); color: var(--btn-fg); font-size: 12px; font-weight: 900;
+  }
+  .pro-list {
+    margin-top: 8px; font-size: 12px; line-height: 1.75; color: var(--text); opacity: 0.92;
+    list-style: none;
+  }
+  .pro-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-pro {
+    flex: 1; padding: 10px 10px; border-radius: 10px; text-decoration: none;
+    text-align: center; font-size: 12px; font-weight: 800; cursor: pointer; border: none;
+  }
+  .btn-pro-main { background: var(--btn-bg); color: var(--btn-fg); }
+  .btn-pro-sub { background: rgba(255,255,255,0.10); color: var(--accent); border: 1px solid var(--border); }
+
+  /* Tip / Reward QR Modal */
+  .tip-box {
+    margin-top: 12px; padding: 16px 14px; border-radius: 18px;
+    background: linear-gradient(155deg, rgba(255, 250, 235, 0.10), rgba(245, 158, 11, 0.06));
+    border: 1px solid rgba(253, 230, 138, 0.36);
+    text-align: center;
+  }
+  .tip-title { font-size: 16px; font-weight: 900; color: var(--accent); }
+  .tip-desc { margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--muted); }
+  .tip-qr-frame {
+    margin: 12px auto 8px; width: 220px; height: 220px; padding: 8px;
+    border-radius: 16px; background: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tip-qr-img {
+    width: 100%; height: 100%; object-fit: contain; border-radius: 10px;
+    display: block;
+    user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default;
+  }
+  .tip-hint {
+    font-size: 11px; color: #fde68a; font-weight: 700; letter-spacing: 0.3px;
+  }
+  .share-tip-cta {
+    width: 100%; margin-top: 8px; padding: 9px 12px; border-radius: 10px;
+    border: 1px dashed rgba(253, 230, 138, 0.55);
+    background: rgba(253, 230, 138, 0.10); color: var(--accent);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-10px);
+    z-index: 90; padding: 9px 18px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.92); border: 1px solid var(--accent);
+    color: var(--accent); font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+<style>
+  /* 本站改动：隐藏原作者的作品生成器/赞赏/闲鱼等推广入口，保留纯粹体验；并添加合集返回入口 */
+  #gateMakeBtn,#makeBtn,#upgradeStrip,#letterMakeBtn,#letterUpgradeBtn,#shareTipBtn,#posterTipBtn,#studioModal,#tipModal{display:none !important;}
+  .back-home{position:fixed;left:14px;bottom:14px;z-index:9999;padding:6px 12px;border-radius:999px;font-size:12px;letter-spacing:.06em;color:rgba(255,240,225,.82);text-decoration:none;background:rgba(16,10,20,.5);border:1px solid rgba(255,200,150,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .back-home:hover{color:#fff;border-color:rgba(255,200,150,.6);}
+  @media (max-width:640px){.back-home{bottom:auto;top:14px;left:50%;transform:translateX(-50%);padding:4px 10px;font-size:11px;}}
+</style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Envelope opening gate -->
+  <div class="gate" id="gate">
+    <div class="envelope-card">
+      <div class="seal">2027</div>
+      <div class="gate-tag">EXCLUSIVE NEW YEAR FIREWORKS</div>
+      <div class="gate-to" id="gateTo">致 最特别的人</div>
+      <div class="gate-sub" id="gateSub">为你准备了一场 2027 跨年专属烟花<br>点开看看夜空里写着谁的名字</div>
+      <div class="gate-from" id="gateFrom">来自：想和你一起跨年的人</div>
+      <button class="btn-primary gate-btn" id="openBtn">✨ 拆开 2027 专属烟花</button>
+      <button class="gate-alt" id="gateMakeBtn">我也要免费做一个送给 TA →</button>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <div class="hud-top">
+    <div class="top-row">
+      <div class="badge-to" id="hudTo">✨ 致 最特别的人</div>
+      <button class="icon-btn" id="muteBtn" title="开关音效" aria-label="开关音效">🔊</button>
+    </div>
+    <div class="hud-title" id="hudTitle">2027 跨年快乐</div>
+    <div class="countdown" id="countdown">
+      <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">天</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">时</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">分</div></div>
+      <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">秒</div></div>
+    </div>
+    <div class="tap-tip">轻点夜空任意位置，亲手点亮专属烟花 ✨</div>
+  </div>
+
+  <!-- Promise celebration banner -->
+  <div class="promise-banner" id="promiseBanner">
+    <h3>💛 2027 跨年约定已锁定</h3>
+    <p id="promiseDetail">截屏留念，这一年也要继续并肩看烟花</p>
+  </div>
+
+  <!-- Bottom action dock -->
+  <div class="dock">
+    <div class="dock-row">
+      <button class="dock-btn" id="nameBurstBtn">🎇 炸名字</button>
+      <button class="dock-btn" id="letterBtn">💌 拆信件</button>
+      <button class="dock-btn" id="posterBtn" title="生成纪念海报（发朋友圈）" aria-label="生成纪念海报（发朋友圈）">📸 海报</button>
+      <button class="dock-btn accent" id="makeBtn">✨ 我也做</button>
+    </div>
+    <div class="viral-strip" id="upgradeStrip">
+      ☕ 好玩请喝奶茶 / <strong>加合照照片墙 · 离线版</strong>点这里 →
+    </div>
+  </div>
+
+  <!-- Letter modal -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="letterModal" aria-label="关闭">×</button>
+      <div class="letter-head">A LETTER FOR 2027</div>
+      <div class="letter-to" id="letterTo">亲爱的你：</div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-sign" id="letterSign">—— 想和你一起跨年的人</div>
+
+      <div class="question-box" id="questionBox">
+        <div class="question-text" id="questionText">2027 年，还愿意一直和我一起跨年吗？</div>
+        <div class="question-arena" id="questionArena">
+          <button class="q-yes" id="qYes">愿意 💛</button>
+          <button class="q-no" id="qNo">不愿意</button>
+        </div>
+        <div class="q-result" id="qResult"></div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-sm btn-preview" id="letterPosterBtn" style="border-radius:999px;border-color:var(--border);color:var(--accent);background:rgba(255,255,255,0.08);">📸 生成纪念海报（发朋友圈）</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-sm btn-preview" id="letterMakeBtn" style="border-radius:999px;">✨ 回赠 TA 一份烟花</button>
+          <button class="btn-sm btn-pro-main" id="letterUpgradeBtn" style="border-radius:999px;">☕ 赞赏 / 加合照版</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generator / Studio modal -->
+  <div class="modal-backdrop" id="studioModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="studioModal" aria-label="关闭">×</button>
+      <div class="studio-title">10 秒生成 2027 专属烟花</div>
+      <div class="studio-sub">无需注册下载 · 生成链接直接发微信/朋友圈，TA 点开就能在夜空看到自己名字</div>
+
+      <div class="presets" id="presetBar">
+        <button class="preset-btn active" data-preset="love">情侣表白</button>
+        <button class="preset-btn" data-preset="crush">暗恋试探</button>
+        <button class="preset-btn" data-preset="friend">闺蜜死党</button>
+        <button class="preset-btn" data-preset="family">亲友祝福</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label>写给谁（炸成天空烟花）</label>
+          <input id="inTo" maxlength="10" placeholder="例如：小晚 / 宝贝" />
+        </div>
+        <div class="field">
+          <label>你的署名</label>
+          <input id="inFrom" maxlength="12" placeholder="例如：阿远" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>夜空配色主题</label>
+        <div class="themes" id="themeBar">
+          <button class="theme-chip active" data-th="gold">流金跨年</button>
+          <button class="theme-chip" data-th="sakura">樱粉心动</button>
+          <button class="theme-chip" data-th="aurora">极光星海</button>
+          <button class="theme-chip" data-th="crimson">绯红贺岁</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>写给 TA 的跨年信（建议 20–120 字）</label>
+        <textarea id="inMsg" maxlength="220"></textarea>
+      </div>
+
+      <div class="toggle-row">
+        <span>开启「点不到的逃跑按钮」互动彩蛋</span>
+        <input type="checkbox" id="inRunaway" checked />
+      </div>
+
+      <div class="field" id="qFieldWrap">
+        <label>互动提问（对方点「拒绝」按钮会满屏逃跑）</label>
+        <input id="inQ" maxlength="36" />
+      </div>
+
+      <button class="btn-primary" id="genBtn" style="width:100%;margin-top:14px;">🚀 一键生成专属链接（免费）</button>
+
+      <div class="share-box" id="shareBox">
+        <div style="font-size:13px;font-weight:800;color:#6ee7b7;">✅ 专属链接已生成！发给 TA 试试吧</div>
+        <div class="share-url" id="shareUrlText"></div>
+        <div class="share-actions">
+          <button class="btn-sm btn-copy" id="copyLinkBtn">📋 复制专属链接</button>
+          <button class="btn-sm btn-preview" id="previewMineBtn">👀 立即预览</button>
+          <button class="btn-sm btn-poster" id="sharePosterBtn">📸 生成纪念海报（发朋友圈）</button>
+        </div>
+        <button class="share-tip-cta" id="shareTipBtn">☕ 免费工具好用？点此赞赏请作者喝杯跨年奶茶</button>
+      </div>
+
+      <div class="pro-card" id="proCard">
+        <div class="pro-head">
+          <span>💎 升级「典藏照片墙离线版」/ 赞赏支持</span>
+          <span class="pro-price">¥3.99 起</span>
+        </div>
+        <ul class="pro-list">
+          <li>📸 支持加入 <b>1–6 张合照照片墙</b>，随烟花轮播回忆（免费链接装不下照片）</li>
+          <li>🎵 可配专属音乐 + 去掉底部制作角标 + <b>永久离线 HTML 单文件</b>保存不失效</li>
+          <li>☕ 免费版觉得好玩，也欢迎直接扫码请作者喝杯跨年热奶茶</li>
+        </ul>
+        <div class="pro-actions">
+          <button class="btn-pro btn-pro-main" id="openTipFromStudioBtn">☕ 微信赞赏支持</button>
+          <button class="btn-pro btn-pro-sub" id="copyXianyuBtn">📋 闲鱼拍合照版</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poster / Moments Share Card Modal -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="modal-card" style="max-width:420px;">
+      <button class="modal-close" data-close="posterModal" aria-label="关闭">×</button>
+      <div class="studio-title">2027 跨年纪念海报</div>
+      <div class="studio-sub">高清 3:4 竖版 · 适配朋友圈 / 小红书 / 微信私发</div>
+      <div class="poster-preview-wrap">
+        <img id="posterImg" class="poster-img" alt="2027 跨年专属纪念海报" />
+      </div>
+      <div class="poster-hint">👆 手机 / 微信内长按上方图片即可保存发朋友圈</div>
+      <div class="poster-actions">
+        <button class="btn-primary poster-dl-btn" id="downloadPosterBtn">⬇️ 下载高清海报 PNG</button>
+        <button class="share-tip-cta" id="posterTipBtn" style="margin-top:0;">☕ 好玩？请作者喝杯跨年热奶茶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tip / Sponsor + Pro Upgrade modal -->
+  <div class="modal-backdrop" id="tipModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="tipModal" aria-label="关闭">×</button>
+      <div class="studio-title">支持小工具 · 2027 新年快乐</div>
+      <div class="studio-sub">在线生成永久免费；如果你的 2027 跨年多了一份浪漫，欢迎随心支持</div>
+
+      <div class="tip-box">
+        <div class="tip-title">☕ 请作者喝杯跨年热奶茶</div>
+        <div class="tip-desc">随心赞赏 ¥1.88 / ¥3.99 / ¥6.66 · 每一份鼓励都能让工具一直免费跑下去</div>
+        <div class="tip-qr-frame">
+          
+        </div>
+        <div class="tip-hint">👆 微信内长按上方二维码直接识别 · 手机截图也可扫</div>
+      </div>
+
+      <div class="pro-card" style="margin-top:12px;">
+        <div class="pro-head">
+          <span>📸 定制「合照照片墙 + 音乐离线版」</span>
+          <span class="pro-price">¥3.99 起</span>
+        </div>
+        <ul class="pro-list">
+          <li>把你们的 <b>1–6 张合照</b>做进烟花夜空 + 专属音乐 + 去角标离线保存</li>
+          <li>拍下站内发文字与照片，当天交付手机/电脑通用成品</li>
+        </ul>
+        <div class="pro-actions">
+          <button class="btn-pro btn-pro-main" id="tipCopyXianyuBtn">📋 复制闲鱼商品名</button>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+<a class="back-home" href="../">← 全部作品</a>
+<script>
+(() => {
+  const XIANYU_ITEM_TITLE = "跨年倒计时生日表白烟花网页 改字加照片 手机电脑通用";
+  const TARGET_TS = new Date("2027-01-01T00:00:00+08:00").getTime();
+
+  const PRESETS = {
+    love: {
+      to: "最特别的你",
+      from: "想和你一起跨年的人",
+      th: "gold",
+      msg: "2026 的故事快翻到最后一页啦。\n谢谢这一年所有的温柔和偏爱，有你在的每一天都比烟花更亮。\n愿 2027 的每一次零点、每一场浪漫，身旁站着的都还是你。",
+      r: 1,
+      q: "2027 年，还愿意一直和我一起跨年吗？",
+      y: "愿意 💛",
+      n: "不愿意"
+    },
+    crush: {
+      to: "偷偷想念的你",
+      from: "有点紧张但很认真的人",
+      th: "sakura",
+      msg: "其实 2026 年藏了一个小小的心愿，一直没好意思当面说。\n新的一年要开始了，不想再把喜欢留在旧日历里。\n跨年烟花很美，但我更想和你一起看。",
+      r: 1,
+      q: "2027 年第一周，可以约你见一面吗？",
+      y: "好呀 ✨",
+      n: "没空"
+    },
+    friend: {
+      to: "最好最好的搭子",
+      from: "你的铁杆朋友",
+      th: "aurora",
+      msg: "2026 辛苦啦！感谢这一年一起吐槽、干饭、熬夜和撑腰。\n2027 祝我们暴富、开心、不内耗，想要的全都稳稳到手，永远自由热烈！",
+      r: 1,
+      q: "2027 年，继续一起发财一起疯吗？",
+      y: "必须的 🔥",
+      n: "算了吧"
+    },
+    family: {
+      to: "亲爱的家人朋友",
+      from: "牵挂你的我",
+      th: "crimson",
+      msg: "旧岁将辞，新元将启。\n愿 2027 年平安顺遂、身体健康、所求皆如愿、所行化坦途。\n祝你新年快乐，岁岁常欢愉！",
+      r: 0,
+      q: "",
+      y: "收下祝福 🧧",
+      n: ""
+    }
+  };
+
+  /* ========= Safe UTF-8 Base64URL codec ========= */
+  function encodeCfg(obj) {
+    const json = JSON.stringify(obj);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeCfg(hashStr) {
+    try {
+      const m = /(?:^#|[#&])s=([A-Za-z0-9_-]+)/.exec(hashStr || "");
+      if (!m) return null;
+      let b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (!data || typeof data !== "object") return null;
+      const validThemes = new Set(["gold", "sakura", "aurora", "crimson"]);
+      return {
+        to: String(data.to || PRESETS.love.to).slice(0, 12),
+        from: String(data.from || PRESETS.love.from).slice(0, 14),
+        th: validThemes.has(data.th) ? data.th : "gold",
+        msg: String(data.msg || PRESETS.love.msg).slice(0, 240),
+        r: data.r ? 1 : 0,
+        q: String(data.q || PRESETS.love.q).slice(0, 42),
+        y: String(data.y || "愿意 💛").slice(0, 12),
+        n: String(data.n || "不愿意").slice(0, 10)
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  let cfg = decodeCfg(location.hash) || { ...PRESETS.love };
+  let audioUnlocked = false;
+  let muted = false;
+  let audioCtx = null;
+  let musicTimer = null;
+  let skyStarted = false;
+  let dodgeCount = 0;
+
+  /* ========= Toast ========= */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  async function copyText(text, okMsg) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+        return true;
+      }
+    } catch {}
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    document.body.removeChild(ta);
+    showToast(ok ? okMsg : "请长按上方文字手动复制");
+    return ok;
+  }
+
+  /* ========= Web Audio Engine (Zero External Files) ========= */
+  function initAudio() {
+    if (audioUnlocked) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      audioUnlocked = true;
+      startMusicBox();
+    } catch {}
+  }
+
+  function playBoom(heavy = false) {
+    if (!audioCtx || muted) return;
+    try {
+      const now = audioCtx.currentTime;
+      // Warm low thump
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(heavy ? 125 : 150, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + (heavy ? 0.42 : 0.28));
+      gain.gain.setValueAtTime(heavy ? 0.22 : 0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.46 : 0.30));
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.5);
+
+      // Filtered sparkle noise burst
+      const len = Math.floor(audioCtx.sampleRate * (heavy ? 0.55 : 0.36));
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.9);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(heavy ? 1400 : 2100, now);
+      filter.Q.value = 0.8;
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(heavy ? 0.15 : 0.09, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.55 : 0.36));
+      noise.connect(filter).connect(ng).connect(audioCtx.destination);
+      noise.start(now);
+    } catch {}
+  }
+
+  function startMusicBox() {
+    if (musicTimer) return;
+    // Gentle hopeful pentatonic chime melody
+    const notes = [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 587.33,
+                   523.25, 587.33, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25];
+    let idx = 0;
+    musicTimer = setInterval(() => {
+      if (!audioCtx || muted || document.hidden) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.036, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.4);
+        idx++;
+      } catch {}
+    }, 680);
+  }
+
+  /* ========= Canvas Fireworks + Sky-Text Engine ========= */
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  const stars = [];
+  const rockets = [];
+  const particles = [];
+
+  function palette() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue("--spark-colors").trim();
+    return raw ? raw.split(",").map(s => s.trim()) : ["#fde68a", "#fbbf24", "#f472b6", "#38bdf8"];
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    stars.length = 0;
+    const count = Math.min(130, Math.floor((W * H) / 7000));
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.78,
+        r: Math.random() * 1.4 + 0.35,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.03
+      });
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function sampleTextPoints(text) {
+    const off = document.createElement("canvas");
+    const ow = Math.min(620, Math.max(300, Math.floor(W * 0.86)));
+    const oh = 150;
+    off.width = ow;
+    off.height = oh;
+    const octx = off.getContext("2d");
+    const fontSize = Math.min(82, Math.max(38, Math.floor(ow / Math.max(text.length, 3.2))));
+    octx.clearRect(0, 0, ow, oh);
+    octx.fillStyle = "#ffffff";
+    octx.font = `900 ${fontSize}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(text, ow / 2, oh / 2);
+    const img = octx.getImageData(0, 0, ow, oh).data;
+    const pts = [];
+    const step = W < 480 ? 3 : 4;
+    for (let y = 0; y < oh; y += step) {
+      for (let x = 0; x < ow; x += step) {
+        if (img[(y * ow + x) * 4 + 3] > 155) {
+          pts.push({ dx: x - ow / 2, dy: y - oh / 2 });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function spawnTextFirework(text) {
+    const pts = sampleTextPoints(text);
+    const cx = W * 0.5;
+    const cy = Math.max(210, Math.min(H * 0.44, H - 230));
+    const cols = palette();
+    const mainCol = cols[0];
+    const altCol = cols[1] || "#fbbf24";
+    playBoom(true);
+    if (navigator.vibrate) navigator.vibrate([25, 35, 30]);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      particles.push({
+        x: cx,
+        y: cy,
+        tx: cx + p.dx,
+        ty: cy + p.dy,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4,
+        mode: "text",
+        life: 0,
+        maxLife: 118 + Math.random() * 35,
+        color: i % 6 === 0 ? "#ffffff" : (i % 2 === 0 ? mainCol : altCol),
+        size: 1.35 + Math.random() * 0.75,
+        prevX: cx,
+        prevY: cy
+      });
+    }
+  }
+
+  function spawnHeartBurst(cx, cy) {
+    const cols = ["#fda4af", "#f472b6", "#fde68a", "#ffffff"];
+    const scale = Math.min(W, H) * 0.0115;
+    playBoom(true);
+    for (let i = 0; i < 96; i++) {
+      const t = (i / 96) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      particles.push({
+        x: cx, y: cy, prevX: cx, prevY: cy,
+        vx: hx * scale * 0.145 + (Math.random() - 0.5) * 0.4,
+        vy: hy * scale * 0.145 + (Math.random() - 0.5) * 0.4,
+        mode: "spark",
+        gravity: 0.032,
+        drag: 0.965,
+        life: 0,
+        maxLife: 88 + Math.random() * 26,
+        color: cols[i % cols.length],
+        size: 2.6 + Math.random() * 1.2
+      });
+    }
+  }
+
+  function explode(x, y, style = "normal") {
+    if (style === "heart") {
+      spawnHeartBurst(x, y);
+      return;
+    }
+    const cols = palette();
+    const baseCol = cols[Math.floor(Math.random() * cols.length)];
+    const secCol = cols[Math.floor(Math.random() * cols.length)];
+    const count = style === "willow" ? 86 : 74;
+    playBoom(style === "willow");
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+      const speed = (style === "willow" ? 2.2 : 1.8) + Math.random() * (style === "willow" ? 4.8 : 5.4);
+      particles.push({
+        x, y, prevX: x, prevY: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        mode: "spark",
+        gravity: style === "willow" ? 0.068 : 0.052,
+        drag: style === "willow" ? 0.968 : 0.955,
+        life: 0,
+        maxLife: (style === "willow" ? 82 : 66) + Math.random() * 28,
+        color: i % 4 === 0 ? "#ffffff" : (i % 2 === 0 ? baseCol : secCol),
+        size: style === "willow" ? 2.3 : 2.1 + Math.random() * 1.2
+      });
+    }
+  }
+
+  function launchRocket(tx, ty, style) {
+    const startX = tx !== undefined ? tx + (Math.random() - 0.5) * 80 : W * (0.16 + Math.random() * 0.68);
+    const targetX = tx !== undefined ? tx : startX + (Math.random() - 0.5) * 60;
+    const targetY = ty !== undefined ? ty : H * (0.18 + Math.random() * 0.34);
+    const cols = palette();
+    const chosen = style || (Math.random() < 0.18 ? "heart" : Math.random() < 0.45 ? "willow" : "normal");
+    rockets.push({
+      x: startX, y: H + 8, prevX: startX, prevY: H + 8,
+      tx: targetX, ty: targetY,
+      vx: (targetX - startX) / 26,
+      vy: (targetY - (H + 8)) / 26,
+      step: 0, total: 26,
+      color: cols[Math.floor(Math.random() * cols.length)],
+      style: chosen
+    });
+  }
+
+  let autoTick = 0;
+  let nameTick = 0;
+  function render() {
+    const st = getComputedStyle(document.documentElement);
+    const sky0 = st.getPropertyValue("--sky-0").trim();
+    const sky1 = st.getPropertyValue("--sky-1").trim();
+    const sky2 = st.getPropertyValue("--sky-2").trim();
+
+    // Translucent trail fade over night gradient
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(4, 7, 20, 0.22)";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle atmospheric horizon glow
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, sky0 + "28");
+    grad.addColorStop(0.6, sky1 + "20");
+    grad.addColorStop(1, sky2 + "38");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      s.phase += s.speed;
+      const a = 0.28 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+      ctx.fillStyle = `rgba(255, 250, 235, ${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation = "lighter";
+
+    // Rockets
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.prevX = r.x; r.prevY = r.y;
+      r.x += r.vx; r.y += r.vy;
+      r.step++;
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(r.prevX, r.prevY);
+      ctx.lineTo(r.x, r.y);
+      ctx.stroke();
+      if (r.step >= r.total) {
+        explode(r.x, r.y, r.style);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.prevX = p.x; p.prevY = p.y;
+      p.life++;
+      const progress = p.life / p.maxLife;
+      if (p.mode === "text") {
+        if (p.life < 28) {
+          p.x += (p.tx - p.x) * 0.16;
+          p.y += (p.ty - p.y) * 0.16;
+        } else {
+          p.x += p.vx * 0.25;
+          p.y += 0.14 + (p.life - 28) * 0.008;
+        }
+        const alpha = progress < 0.72 ? 1 : Math.max(0, 1 - (progress - 0.72) / 0.28);
+        const flicker = 0.75 + 0.25 * Math.sin(p.life * 0.65 + i);
+        ctx.globalAlpha = alpha * flicker;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        const alpha = Math.max(0, 1 - Math.pow(progress, 1.55));
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size * (1 - progress * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(p.prevX, p.prevY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      if (p.life >= p.maxLife) particles.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    if (skyStarted) {
+      autoTick++;
+      nameTick++;
+      if (autoTick >= 44) {
+        autoTick = 0;
+        launchRocket();
+        if (Math.random() < 0.35) setTimeout(() => launchRocket(), 210);
+      }
+      if (nameTick >= 540) {
+        nameTick = 0;
+        spawnTextFirework(cfg.to.length <= 6 ? `${cfg.to} 2027` : cfg.to);
+      }
+    } else if (autoTick++ >= 90) {
+      autoTick = 0;
+      launchRocket();
+    }
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  canvas.addEventListener("pointerdown", (e) => {
+    initAudio();
+    launchRocket(e.clientX, Math.min(e.clientY, H * 0.68));
+  });
+
+  /* ========= Countdown ========= */
+  let celebratedMidnight = false;
+  function updateCountdown() {
+    const diff = TARGET_TS - Date.now();
+    const wrap = document.getElementById("countdown");
+    if (diff <= 0) {
+      wrap.innerHTML = `<div class="cd-arrived">🎆 2027 新年快乐 · 愿万事胜意</div>`;
+      if (!celebratedMidnight && skyStarted) {
+        celebratedMidnight = true;
+        spawnTextFirework("2027 新年快乐");
+        for (let i = 0; i < 6; i++) setTimeout(() => launchRocket(), i * 240);
+      }
+      return;
+    }
+    const sec = Math.floor(diff / 1000);
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    const elD = document.getElementById("cdD");
+    if (elD) {
+      elD.textContent = String(d).padStart(2, "0");
+      document.getElementById("cdH").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdM").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdS").textContent = String(s).padStart(2, "0");
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ========= Apply Config to UI ========= */
+  function applyCfg() {
+    document.documentElement.setAttribute("data-theme", cfg.th);
+    document.title = `致 ${cfg.to} · 2027 跨年专属烟花`;
+    document.getElementById("gateTo").textContent = `致 ${cfg.to}`;
+    document.getElementById("gateFrom").textContent = `来自：${cfg.from}`;
+    document.getElementById("hudTo").textContent = `✨ 致 ${cfg.to}`;
+    document.getElementById("hudTitle").textContent = `${cfg.to} · 2027快乐`;
+    document.getElementById("letterTo").textContent = `致 ${cfg.to}：`;
+    document.getElementById("letterSign").textContent = `—— ${cfg.from}`;
+
+    const qBox = document.getElementById("questionBox");
+    if (cfg.r && cfg.q) {
+      qBox.style.display = "block";
+      document.getElementById("questionText").textContent = cfg.q;
+      document.getElementById("qYes").textContent = cfg.y || "愿意 💛";
+      const qNo = document.getElementById("qNo");
+      qNo.textContent = cfg.n || "不愿意";
+      qNo.style.transform = "translate(0, 0) scale(1)";
+      qNo.style.opacity = "1";
+      dodgeCount = 0;
+      document.getElementById("qResult").textContent = "";
+    } else {
+      qBox.style.display = "none";
+    }
+  }
+  applyCfg();
+
+  /* ========= Letter Typewriter ========= */
+  let typeTimer = null;
+  function openLetter() {
+    const body = document.getElementById("letterBody");
+    clearInterval(typeTimer);
+    body.textContent = "";
+    openModal("letterModal");
+    const chars = Array.from(cfg.msg);
+    let idx = 0;
+    typeTimer = setInterval(() => {
+      body.textContent += chars[idx++];
+      if (idx >= chars.length) clearInterval(typeTimer);
+    }, 34);
+  }
+
+  /* ========= Runaway Button Egg ========= */
+  const dodgePhrases = ["点不到吧 😜", "再想想嘛～", "这个按钮坏啦", "真忍心点呀", "只能点左边咯"];
+  const qNoBtn = document.getElementById("qNo");
+  function dodgeNo(e) {
+    if (e) e.preventDefault();
+    dodgeCount++;
+    const dx = (Math.random() < 0.5 ? -1 : 1) * (46 + Math.random() * 78);
+    const dy = (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 34);
+    const scale = Math.max(0.68, 1 - dodgeCount * 0.06);
+    qNoBtn.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px) scale(${scale.toFixed(2)})`;
+    qNoBtn.textContent = dodgePhrases[(dodgeCount - 1) % dodgePhrases.length];
+    document.getElementById("qResult").textContent =
+      dodgeCount >= 3 ? "哈哈别追啦，直接点亮旁边那个按钮吧 💛" : "咦？按钮自己跑掉了～";
+  }
+  qNoBtn.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") dodgeNo(e);
+  });
+  qNoBtn.addEventListener("pointerdown", dodgeNo);
+
+  document.getElementById("qYes").addEventListener("click", () => {
+    initAudio();
+    closeModal("letterModal");
+    const banner = document.getElementById("promiseBanner");
+    document.getElementById("promiseDetail").textContent = `${cfg.from} & ${cfg.to} · 截屏发给对方留念吧 ✨`;
+    banner.classList.add("show");
+    spawnHeartBurst(W * 0.5, H * 0.36);
+    setTimeout(() => spawnHeartBurst(W * 0.3, H * 0.42), 260);
+    setTimeout(() => spawnHeartBurst(W * 0.7, H * 0.42), 520);
+    setTimeout(() => spawnTextFirework(`${cfg.to} 2027`), 950);
+    setTimeout(() => banner.classList.remove("show"), 4200);
+  });
+
+  /* ========= Modal Helpers ========= */
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  document.querySelectorAll("[data-close]").forEach(btn => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll(".modal-backdrop").forEach(bd => {
+    bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+  });
+
+  /* ========= Gate & Dock Controls ========= */
+  document.getElementById("openBtn").addEventListener("click", () => {
+    initAudio();
+    skyStarted = true;
+    document.getElementById("gate").classList.add("hidden");
+    // Opening grand salvo + recipient name firework
+    launchRocket(W * 0.28, H * 0.30, "willow");
+    setTimeout(() => launchRocket(W * 0.72, H * 0.30, "normal"), 220);
+    setTimeout(() => spawnTextFirework(cfg.to), 760);
+    setTimeout(() => spawnHeartBurst(W * 0.5, H * 0.32), 1650);
+  });
+
+  document.getElementById("muteBtn").addEventListener("click", () => {
+    initAudio();
+    muted = !muted;
+    document.getElementById("muteBtn").textContent = muted ? "🔇" : "🔊";
+    showToast(muted ? "已静音" : "音效已开启");
+  });
+
+  document.getElementById("nameBurstBtn").addEventListener("click", () => {
+    initAudio();
+    spawnTextFirework(cfg.to);
+  });
+  document.getElementById("letterBtn").addEventListener("click", () => {
+    initAudio();
+    openLetter();
+  });
+
+  function openStudio(scrollToPro = false) {
+    document.getElementById("inTo").value = cfg.to === PRESETS.love.to ? "" : cfg.to;
+    document.getElementById("inFrom").value = cfg.from === PRESETS.love.from ? "" : cfg.from;
+    document.getElementById("inMsg").value = cfg.msg;
+    document.getElementById("inRunaway").checked = Boolean(cfg.r);
+    document.getElementById("inQ").value = cfg.q || PRESETS.love.q;
+    document.getElementById("qFieldWrap").style.display = cfg.r ? "block" : "none";
+    selectThemeChip(cfg.th);
+    openModal("studioModal");
+    if (scrollToPro) {
+      setTimeout(() => document.getElementById("proCard").scrollIntoView({ behavior: "smooth" }), 180);
+    }
+  }
+
+  document.getElementById("makeBtn").addEventListener("click", () => openStudio(false));
+  document.getElementById("gateMakeBtn").addEventListener("click", () => {
+    skyStarted = true;
+    document.getElementById("gate").classList.add("hidden");
+    openStudio(false);
+  });
+  document.getElementById("letterMakeBtn").addEventListener("click", () => {
+    closeModal("letterModal");
+    openStudio(false);
+  });
+  document.getElementById("letterUpgradeBtn").addEventListener("click", () => {
+    closeModal("letterModal");
+    openModal("tipModal");
+  });
+  document.getElementById("upgradeStrip").addEventListener("click", () => openModal("tipModal"));
+  document.getElementById("shareTipBtn").addEventListener("click", () => {
+    closeModal("studioModal");
+    openModal("tipModal");
+  });
+  document.getElementById("openTipFromStudioBtn").addEventListener("click", () => {
+    closeModal("studioModal");
+    openModal("tipModal");
+  });
+  document.getElementById("tipCopyXianyuBtn").addEventListener("click", () => {
+    copyText(XIANYU_ITEM_TITLE, "✅ 已复制闲鱼商品名，打开闲鱼粘贴搜索即可");
+  });
+
+  /* ========= Studio Form Logic ========= */
+  let selectedTheme = cfg.th;
+  let activePresetKey = "love";
+  function selectThemeChip(th) {
+    selectedTheme = th;
+    document.querySelectorAll(".theme-chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.th === th);
+    });
+  }
+
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePresetKey = btn.dataset.preset;
+      const p = PRESETS[activePresetKey];
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("inMsg").value = p.msg;
+      document.getElementById("inRunaway").checked = Boolean(p.r);
+      document.getElementById("inQ").value = p.q;
+      document.getElementById("qFieldWrap").style.display = p.r ? "block" : "none";
+      selectThemeChip(p.th);
+    });
+  });
+
+  document.querySelectorAll(".theme-chip").forEach(chip => {
+    chip.addEventListener("click", () => selectThemeChip(chip.dataset.th));
+  });
+
+  document.getElementById("inRunaway").addEventListener("change", (e) => {
+    document.getElementById("qFieldWrap").style.display = e.target.checked ? "block" : "none";
+  });
+
+  let lastGeneratedUrl = "";
+  document.getElementById("genBtn").addEventListener("click", () => {
+    const p = PRESETS[activePresetKey] || PRESETS.love;
+    const to = document.getElementById("inTo").value.trim() || "最特别的你";
+    const from = document.getElementById("inFrom").value.trim() || "想和你一起跨年的人";
+    const msg = document.getElementById("inMsg").value.trim() || p.msg;
+    const r = document.getElementById("inRunaway").checked ? 1 : 0;
+    const q = document.getElementById("inQ").value.trim() || p.q;
+
+    const newCfg = { to, from, th: selectedTheme, msg, r, q, y: p.y, n: p.n };
+    const token = encodeCfg(newCfg);
+    const base = location.href.split("#")[0];
+    lastGeneratedUrl = `${base}#s=${token}`;
+
+    cfg = newCfg;
+    applyCfg();
+    history.replaceState(null, "", `#s=${token}`);
+
+    document.getElementById("shareUrlText").textContent = lastGeneratedUrl;
+    document.getElementById("shareBox").classList.add("show");
+    copyText(lastGeneratedUrl, "✅ 专属链接已复制！快发给 TA 吧");
+  });
+
+  document.getElementById("copyLinkBtn").addEventListener("click", () => {
+    if (lastGeneratedUrl) copyText(lastGeneratedUrl, "✅ 专属链接已复制");
+  });
+
+  document.getElementById("previewMineBtn").addEventListener("click", () => {
+    closeModal("studioModal");
+    skyStarted = true;
+    document.getElementById("gate").classList.remove("hidden");
+  });
+
+  document.getElementById("copyXianyuBtn").addEventListener("click", () => {
+    copyText(XIANYU_ITEM_TITLE, "✅ 已复制闲鱼商品名，打开闲鱼粘贴搜索即可");
+  });
+
+  /* ========= Pure Client-Side 1080×1440 Poster Generator ========= */
+  const POSTER_THEMES = {
+    gold: {
+      sky0: "#030614", sky1: "#0c1738", sky2: "#21254a", horizon: "rgba(245, 158, 11, 0.28)",
+      accent: "#fde68a", accent2: "#f59e0b", glow: "rgba(251, 191, 36, 0.36)",
+      text: "#fffdf5", muted: "rgba(254, 243, 199, 0.80)",
+      panelBg: "rgba(7, 13, 32, 0.62)", panelBorder: "rgba(253, 230, 138, 0.36)",
+      stripBg: "rgba(4, 7, 19, 0.90)",
+      sparks: ["#fde68a", "#fbbf24", "#fb923c", "#fff7ed", "#f472b6", "#38bdf8"],
+      heart: ["#fda4af", "#f472b6", "#fde68a", "#ffffff"],
+      crestGrad: ["#fffbeb", "#fde68a", "#f59e0b"],
+      hillA: "rgba(11, 14, 30, 0.84)", hillB: "rgba(5, 8, 20, 0.94)"
+    },
+    sakura: {
+      sky0: "#0f0419", sky1: "#250c3a", sky2: "#4b1852", horizon: "rgba(236, 72, 153, 0.30)",
+      accent: "#fbcfe8", accent2: "#ec4899", glow: "rgba(244, 114, 182, 0.38)",
+      text: "#fff7fb", muted: "rgba(252, 231, 243, 0.82)",
+      panelBg: "rgba(26, 9, 40, 0.62)", panelBorder: "rgba(251, 207, 232, 0.38)",
+      stripBg: "rgba(15, 5, 25, 0.90)",
+      sparks: ["#fbcfe8", "#f472b6", "#fb7185", "#fde68a", "#e879f9", "#ffffff"],
+      heart: ["#fbcfe8", "#f472b6", "#fda4af", "#ffffff"],
+      crestGrad: ["#fff1f2", "#fbcfe8", "#ec4899"],
+      hillA: "rgba(26, 9, 36, 0.84)", hillB: "rgba(13, 4, 21, 0.94)"
+    },
+    aurora: {
+      sky0: "#010a15", sky1: "#07223a", sky2: "#0d405a", horizon: "rgba(56, 189, 248, 0.28)",
+      accent: "#a5f3fc", accent2: "#38bdf8", glow: "rgba(56, 189, 248, 0.36)",
+      text: "#f2feff", muted: "rgba(207, 250, 254, 0.82)",
+      panelBg: "rgba(4, 20, 36, 0.62)", panelBorder: "rgba(165, 243, 252, 0.36)",
+      stripBg: "rgba(2, 11, 22, 0.90)",
+      sparks: ["#a5f3fc", "#38bdf8", "#34d399", "#fde68a", "#c4b5fd", "#ffffff"],
+      heart: ["#f9a8d4", "#a5f3fc", "#fde68a", "#ffffff"],
+      crestGrad: ["#ecfeff", "#a5f3fc", "#38bdf8"],
+      hillA: "rgba(3, 18, 32, 0.84)", hillB: "rgba(2, 9, 19, 0.94)"
+    },
+    crimson: {
+      sky0: "#140308", sky1: "#2f0915", sky2: "#5a1324", horizon: "rgba(239, 68, 68, 0.32)",
+      accent: "#fde047", accent2: "#f97316", glow: "rgba(249, 115, 22, 0.38)",
+      text: "#fffaf0", muted: "rgba(254, 240, 138, 0.82)",
+      panelBg: "rgba(36, 7, 15, 0.64)", panelBorder: "rgba(253, 224, 71, 0.38)",
+      stripBg: "rgba(20, 4, 9, 0.92)",
+      sparks: ["#fde047", "#fb923c", "#ef4444", "#fda4af", "#fffbeb", "#facc15"],
+      heart: ["#fda4af", "#fde047", "#fb7185", "#ffffff"],
+      crestGrad: ["#fffbeb", "#fde047", "#f97316"],
+      hillA: "rgba(32, 7, 14, 0.84)", hillB: "rgba(18, 3, 8, 0.94)"
+    }
+  };
+
+  function makeSeededRand(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function traceRoundRect(c2d, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c2d.beginPath();
+    c2d.moveTo(x + rr, y);
+    c2d.arcTo(x + w, y, x + w, y + h, rr);
+    c2d.arcTo(x + w, y + h, x, y + h, rr);
+    c2d.arcTo(x, y + h, x, y, rr);
+    c2d.arcTo(x, y, x + w, y, rr);
+    c2d.closePath();
+  }
+
+  function drawPosterBurst(pctx, cx, cy, radius, colors, rayCount, seed, willow = false) {
+    const rand = makeSeededRand(seed);
+    pctx.save();
+    pctx.globalCompositeOperation = "lighter";
+
+    // Soft halo behind burst
+    const halo = pctx.createRadialGradient(cx, cy, 4, cx, cy, radius * 1.15);
+    halo.addColorStop(0, "rgba(255,255,255,0.42)");
+    halo.addColorStop(0.22, colors[0] + "55");
+    halo.addColorStop(0.55, colors[1] + "22");
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = halo;
+    pctx.beginPath();
+    pctx.arc(cx, cy, radius * 1.15, 0, Math.PI * 2);
+    pctx.fill();
+
+    // Inner & outer ray layers
+    for (let i = 0; i < rayCount; i++) {
+      const ang = (Math.PI * 2 * i) / rayCount + (rand() - 0.5) * 0.08;
+      const len = radius * (0.48 + rand() * 0.52);
+      const droop = willow ? len * 0.34 : len * 0.14;
+      const ex = cx + Math.cos(ang) * len;
+      const ey = cy + Math.sin(ang) * len + droop;
+      const ctrlX = cx + Math.cos(ang) * len * 0.62;
+      const ctrlY = cy + Math.sin(ang) * len * 0.58 - (willow ? len * 0.05 : 0);
+      const col = i % 5 === 0 ? "#ffffff" : colors[i % colors.length];
+
+      const lg = pctx.createLinearGradient(cx, cy, ex, ey);
+      lg.addColorStop(0, "rgba(255,255,255,0.06)");
+      lg.addColorStop(0.45, col + "88");
+      lg.addColorStop(1, col);
+      pctx.strokeStyle = lg;
+      pctx.lineWidth = i % 3 === 0 ? 3.2 : 2.1;
+      pctx.lineCap = "round";
+      pctx.beginPath();
+      pctx.moveTo(cx + Math.cos(ang) * radius * 0.10, cy + Math.sin(ang) * radius * 0.10);
+      pctx.quadraticCurveTo(ctrlX, ctrlY, ex, ey);
+      pctx.stroke();
+
+      // Glowing tip spark
+      pctx.fillStyle = i % 4 === 0 ? "#ffffff" : col;
+      pctx.beginPath();
+      pctx.arc(ex, ey, i % 3 === 0 ? 3.8 : 2.5, 0, Math.PI * 2);
+      pctx.fill();
+
+      // Secondary inner ring sparkle
+      if (i % 2 === 0) {
+        const mr = radius * (0.34 + rand() * 0.24);
+        const mx = cx + Math.cos(ang + 0.06) * mr;
+        const my = cy + Math.sin(ang + 0.06) * mr + mr * 0.08;
+        pctx.fillStyle = i % 6 === 0 ? "#ffffff" : colors[(i + 2) % colors.length];
+        pctx.beginPath();
+        pctx.arc(mx, my, 2.2, 0, Math.PI * 2);
+        pctx.fill();
+      }
+    }
+
+    // Soft bright burst core so rays radiate smoothly without a hollow ring
+    const coreGrad = pctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.18);
+    coreGrad.addColorStop(0, "rgba(255,255,255,0.95)");
+    coreGrad.addColorStop(0.28, colors[0] + "aa");
+    coreGrad.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = coreGrad;
+    pctx.beginPath();
+    pctx.arc(cx, cy, radius * 0.18, 0, Math.PI * 2);
+    pctx.fill();
+    pctx.restore();
+  }
+
+  function drawPosterHeartBurst(pctx, cx, cy, scale, colors) {
+    pctx.save();
+    pctx.globalCompositeOperation = "lighter";
+
+    const glow = pctx.createRadialGradient(cx, cy, 10, cx, cy, scale * 22);
+    glow.addColorStop(0, "rgba(255, 240, 245, 0.30)");
+    glow.addColorStop(0.45, colors[1] + "36");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = glow;
+    pctx.beginPath();
+    pctx.arc(cx, cy, scale * 22, 0, Math.PI * 2);
+    pctx.fill();
+
+    // Outer & inner dotted firework heart rings
+    const rings = [
+      { n: 88, s: scale, dot: 4.1, alpha: 0.96, tail: 0.72 },
+      { n: 56, s: scale * 0.78, dot: 2.7, alpha: 0.72, tail: 0.85 },
+      { n: 32, s: scale * 0.56, dot: 1.9, alpha: 0.45, tail: 0.90 }
+    ];
+    rings.forEach((ring, rIdx) => {
+      for (let i = 0; i < ring.n; i++) {
+        const t = (i / ring.n) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const px = cx + hx * ring.s;
+        const py = cy + hy * ring.s;
+        const col = i % 5 === 0 ? "#ffffff" : colors[(i + rIdx) % colors.length];
+
+        if (rIdx === 0) {
+          const sx = cx + hx * ring.s * ring.tail;
+          const sy = cy + hy * ring.s * ring.tail;
+          const lg = pctx.createLinearGradient(sx, sy, px, py);
+          lg.addColorStop(0, "rgba(255,255,255,0)");
+          lg.addColorStop(1, col + "cc");
+          pctx.strokeStyle = lg;
+          pctx.lineWidth = 2.0;
+          pctx.beginPath();
+          pctx.moveTo(sx, sy);
+          pctx.lineTo(px, py);
+          pctx.stroke();
+        }
+
+        pctx.globalAlpha = ring.alpha;
+        pctx.fillStyle = col;
+        pctx.beginPath();
+        pctx.arc(px, py, ring.dot, 0, Math.PI * 2);
+        pctx.fill();
+      }
+    });
+    pctx.restore();
+  }
+
+  function wrapPosterMessage(pctx, text, maxWidth, maxLines) {
+    const paragraphs = String(text || "").replace(/\r\n/g, "\n").split("\n");
+    const lines = [];
+    for (const para of paragraphs) {
+      const trimmed = para.trim();
+      if (!trimmed) {
+        if (lines.length && lines[lines.length - 1] !== "") lines.push("");
+        continue;
+      }
+      let cur = "";
+      for (const ch of Array.from(trimmed)) {
+        const test = cur + ch;
+        if (pctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+    }
+    if (lines.length <= maxLines) return lines;
+    const clipped = lines.slice(0, maxLines);
+    let last = clipped[maxLines - 1];
+    while (last.length > 1 && pctx.measureText(last + "…").width > maxWidth) {
+      last = Array.from(last).slice(0, -1).join("");
+    }
+    clipped[maxLines - 1] = last + "…";
+    return clipped;
+  }
+
+  function generatePosterDataUrl(c) {
+    const PW = 1080;
+    const PH = 1440;
+    const FONT_STACK = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif';
+    const pal = POSTER_THEMES[c.th] || POSTER_THEMES.gold;
+
+    const pCanvas = document.createElement("canvas");
+    pCanvas.width = PW;
+    pCanvas.height = PH;
+    const pctx = pCanvas.getContext("2d");
+
+    // 1. Deep theme night-sky gradient
+    const sky = pctx.createLinearGradient(0, 0, 0, PH);
+    sky.addColorStop(0, pal.sky0);
+    sky.addColorStop(0.52, pal.sky1);
+    sky.addColorStop(0.86, pal.sky2);
+    sky.addColorStop(1, pal.sky0);
+    pctx.fillStyle = sky;
+    pctx.fillRect(0, 0, PW, PH);
+
+    // Warm atmospheric glow near bottom horizon & upper crest
+    const hGlow = pctx.createRadialGradient(PW / 2, 1210, 40, PW / 2, 1210, 720);
+    hGlow.addColorStop(0, pal.horizon);
+    hGlow.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = hGlow;
+    pctx.fillRect(0, 620, PW, 760);
+
+    const topGlow = pctx.createRadialGradient(PW / 2, 235, 30, PW / 2, 235, 520);
+    topGlow.addColorStop(0, pal.glow);
+    topGlow.addColorStop(1, "rgba(0,0,0,0)");
+    pctx.fillStyle = topGlow;
+    pctx.fillRect(0, 0, PW, 760);
+
+    // 2. Seeded twinkling stars & cross flares
+    const rand = makeSeededRand(20270101 + c.th.charCodeAt(0) * 97);
+    for (let i = 0; i < 165; i++) {
+      const sx = 32 + rand() * (PW - 64);
+      const sy = 28 + rand() * 1160;
+      const sr = 0.8 + rand() * 2.1;
+      const alpha = 0.25 + rand() * 0.72;
+      pctx.fillStyle = i % 9 === 0 ? pal.accent : "#ffffff";
+      pctx.globalAlpha = alpha;
+      pctx.beginPath();
+      pctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      pctx.fill();
+    }
+    pctx.globalAlpha = 1;
+    const flares = [
+      [148, 146, 15], [932, 118, 14], [344, 412, 12],
+      [748, 396, 13], [164, 520, 10], [924, 500, 11]
+    ];
+    flares.forEach(([fx, fy, fr]) => {
+      pctx.save();
+      pctx.globalAlpha = 0.85;
+      pctx.strokeStyle = "#fffdf5";
+      pctx.lineWidth = 2;
+      pctx.beginPath();
+      pctx.moveTo(fx - fr, fy); pctx.lineTo(fx + fr, fy);
+      pctx.moveTo(fx, fy - fr); pctx.lineTo(fx, fy + fr);
+      pctx.stroke();
+      pctx.fillStyle = "#ffffff";
+      pctx.beginPath();
+      pctx.arc(fx, fy, 3.2, 0, Math.PI * 2);
+      pctx.fill();
+      pctx.restore();
+    });
+
+    // 3. Stylized radial firework bursts + heart burst
+    drawPosterBurst(pctx, 185, 310, 174, pal.sparks, 52, 101, true);
+    drawPosterBurst(pctx, 895, 275, 200, pal.sparks, 60, 202, false);
+    drawPosterBurst(pctx, 122, 650, 110, pal.sparks, 34, 303, false);
+    drawPosterBurst(pctx, 956, 625, 118, pal.sparks, 36, 404, true);
+    drawPosterHeartBurst(pctx, PW / 2, 470, 9.6, pal.heart);
+
+    // 4. Golden 2027 Crest
+    pctx.save();
+    pctx.textAlign = "center";
+    pctx.textBaseline = "middle";
+
+    // Tracking subtitle
+    pctx.font = `700 20px ${FONT_STACK}`;
+    pctx.fillStyle = pal.accent;
+    pctx.globalAlpha = 0.92;
+    const tagTxt = "EXCLUSIVE  NEW  YEAR  FIREWORKS";
+    const tagHalf = pctx.measureText(tagTxt).width / 2;
+    pctx.fillText(tagTxt, PW / 2, 112);
+
+    // Symmetrical decorative side rules
+    pctx.strokeStyle = pal.accent;
+    pctx.globalAlpha = 0.45;
+    pctx.lineWidth = 1.5;
+    pctx.beginPath();
+    pctx.moveTo(PW / 2 - tagHalf - 110, 112); pctx.lineTo(PW / 2 - tagHalf - 22, 112);
+    pctx.moveTo(PW / 2 + tagHalf + 22, 112); pctx.lineTo(PW / 2 + tagHalf + 110, 112);
+    pctx.stroke();
+
+    // Giant 2027 crest
+    pctx.globalAlpha = 1;
+    pctx.font = `900 138px ${FONT_STACK}`;
+    const cGrad = pctx.createLinearGradient(0, 138, 0, 268);
+    cGrad.addColorStop(0, pal.crestGrad[0]);
+    cGrad.addColorStop(0.55, pal.crestGrad[1]);
+    cGrad.addColorStop(1, pal.crestGrad[2]);
+    pctx.shadowColor = pal.accent2;
+    pctx.shadowBlur = 32;
+    pctx.fillStyle = cGrad;
+    pctx.fillText("2027", PW / 2, 206);
+    pctx.shadowBlur = 0;
+
+    // Small diamond crest rule below 2027
+    pctx.strokeStyle = pal.accent;
+    pctx.globalAlpha = 0.50;
+    pctx.lineWidth = 1.6;
+    pctx.beginPath();
+    pctx.moveTo(378, 276); pctx.lineTo(516, 276);
+    pctx.moveTo(564, 276); pctx.lineTo(702, 276);
+    pctx.stroke();
+    pctx.globalAlpha = 0.95;
+    pctx.fillStyle = pal.accent;
+    pctx.save();
+    pctx.translate(PW / 2, 276);
+    pctx.rotate(Math.PI / 4);
+    pctx.fillRect(-5.5, -5.5, 11, 11);
+    pctx.restore();
+    pctx.restore();
+
+    // 5. Bold "致 ${cfg.to}" header
+    const toHeader = `致 ${c.to}`;
+    let toSize = 72;
+    pctx.font = `900 ${toSize}px ${FONT_STACK}`;
+    while (toSize > 44 && pctx.measureText(toHeader).width > 860) {
+      toSize -= 4;
+      pctx.font = `900 ${toSize}px ${FONT_STACK}`;
+    }
+    pctx.save();
+    pctx.textAlign = "center";
+    pctx.textBaseline = "middle";
+    pctx.shadowColor = pal.accent2;
+    pctx.shadowBlur = 24;
+    pctx.fillStyle = pal.text;
+    pctx.fillText(toHeader, PW / 2, 690);
+    pctx.shadowBlur = 0;
+
+    // Subtle accent underline
+    const uLine = pctx.createLinearGradient(PW / 2 - 190, 742, PW / 2 + 190, 742);
+    uLine.addColorStop(0, "rgba(255,255,255,0)");
+    uLine.addColorStop(0.5, pal.accent);
+    uLine.addColorStop(1, "rgba(255,255,255,0)");
+    pctx.strokeStyle = uLine;
+    pctx.lineWidth = 2.4;
+    pctx.beginPath();
+    pctx.moveTo(PW / 2 - 190, 742);
+    pctx.lineTo(PW / 2 + 190, 742);
+    pctx.stroke();
+    pctx.restore();
+
+    // 6. Blessing excerpt panel + signature
+    const px = 104, py = 786, pw = 872, ph = 390;
+    pctx.save();
+    traceRoundRect(pctx, px, py, pw, ph, 28);
+    pctx.fillStyle = pal.panelBg;
+    pctx.fill();
+    pctx.strokeStyle = pal.panelBorder;
+    pctx.lineWidth = 2;
+    pctx.stroke();
+
+    // Subtle top sheen
+    const sheen = pctx.createLinearGradient(px, py, px, py + 110);
+    sheen.addColorStop(0, "rgba(255,255,255,0.08)");
+    sheen.addColorStop(1, "rgba(255,255,255,0)");
+    traceRoundRect(pctx, px + 1, py + 1, pw - 2, 110, 27);
+    pctx.fillStyle = sheen;
+    pctx.fill();
+
+    // Decorative opening quote
+    pctx.font = `900 84px Georgia,serif`;
+    pctx.fillStyle = pal.accent;
+    pctx.globalAlpha = 0.24;
+    pctx.textAlign = "left";
+    pctx.textBaseline = "top";
+    pctx.fillText("“", px + 34, py + 12);
+    pctx.restore();
+
+    // Fit blessing text cleanly inside panel
+    let msgSize = 36;
+    let msgLines = [];
+    const maxTextW = pw - 116;
+    while (msgSize >= 28) {
+      pctx.font = `500 ${msgSize}px ${FONT_STACK}`;
+      msgLines = wrapPosterMessage(pctx, c.msg, maxTextW, 6);
+      const lineH = msgSize * 1.66;
+      if (msgLines.length * lineH <= 258) break;
+      msgSize -= 2;
+    }
+    const lineH = msgSize * 1.66;
+    const textAreaTop = py + 52;
+    const textAreaH = 248;
+    const totalTextH = msgLines.length * lineH;
+    let ty = textAreaTop + Math.max(0, (textAreaH - totalTextH) / 2) + lineH * 0.5;
+
+    pctx.save();
+    pctx.font = `500 ${msgSize}px ${FONT_STACK}`;
+    pctx.fillStyle = pal.text;
+    pctx.textAlign = "left";
+    pctx.textBaseline = "middle";
+    for (const line of msgLines) {
+      if (line) pctx.fillText(line, px + 58, ty);
+      ty += lineH;
+    }
+
+    // Bottom row inside panel: year badge left + signature right
+    pctx.strokeStyle = "rgba(255,255,255,0.12)";
+    pctx.lineWidth = 1.2;
+    pctx.beginPath();
+    pctx.moveTo(px + 58, py + ph - 82);
+    pctx.lineTo(px + pw - 58, py + ph - 82);
+    pctx.stroke();
+
+    pctx.font = `600 22px ${FONT_STACK}`;
+    pctx.fillStyle = pal.muted;
+    pctx.globalAlpha = 0.72;
+    pctx.textAlign = "left";
+    pctx.fillText("2026 → 2027 · 岁岁常欢愉", px + 58, py + ph - 44);
+
+    pctx.globalAlpha = 1;
+    let fromText = `—— ${c.from}`;
+    let fromSize = 32;
+    pctx.font = `800 ${fromSize}px ${FONT_STACK}`;
+    while (fromSize > 22 && pctx.measureText(fromText).width > 430) {
+      fromSize -= 2;
+      pctx.font = `800 ${fromSize}px ${FONT_STACK}`;
+    }
+    pctx.fillStyle = pal.accent;
+    pctx.textAlign = "right";
+    pctx.fillText(fromText, px + pw - 58, py + ph - 44);
+    pctx.restore();
+
+    // 7. Distant cinematic horizon hills
+    pctx.save();
+    pctx.fillStyle = pal.hillA;
+    pctx.beginPath();
+    pctx.moveTo(0, 1265);
+    pctx.bezierCurveTo(210, 1210, 380, 1255, 580, 1232);
+    pctx.bezierCurveTo(790, 1208, 930, 1248, PW, 1222);
+    pctx.lineTo(PW, 1320);
+    pctx.lineTo(0, 1320);
+    pctx.closePath();
+    pctx.fill();
+
+    pctx.fillStyle = pal.hillB;
+    pctx.beginPath();
+    pctx.moveTo(0, 1285);
+    pctx.bezierCurveTo(280, 1246, 540, 1290, 810, 1258);
+    pctx.bezierCurveTo(940, 1244, 1020, 1265, PW, 1256);
+    pctx.lineTo(PW, 1320);
+    pctx.lineTo(0, 1320);
+    pctx.closePath();
+    pctx.fill();
+    pctx.restore();
+
+    // 8. Clean bottom attribution strip
+    pctx.save();
+    pctx.fillStyle = pal.stripBg;
+    pctx.fillRect(0, 1314, PW, 126);
+
+    pctx.strokeStyle = pal.accent;
+    pctx.globalAlpha = 0.34;
+    pctx.lineWidth = 1.6;
+    pctx.beginPath();
+    pctx.moveTo(64, 1314);
+    pctx.lineTo(PW - 64, 1314);
+    pctx.stroke();
+
+    pctx.globalAlpha = 0.90;
+    pctx.textAlign = "center";
+    pctx.textBaseline = "middle";
+    pctx.font = `700 21px ${FONT_STACK}`;
+    pctx.fillStyle = pal.accent;
+    pctx.fillText("✦  2027 跨年专属名字烟花 · 愿你所求皆如愿  ✦", PW / 2, 1354);
+
+    const footerText = "搜索或打开 github.io/2027-new-year-fireworks · 10秒免费制作你的专属名字烟花";
+    let fSize = 23;
+    pctx.font = `600 ${fSize}px ${FONT_STACK}`;
+    while (fSize > 17 && pctx.measureText(footerText).width > PW - 84) {
+      fSize -= 1;
+      pctx.font = `600 ${fSize}px ${FONT_STACK}`;
+    }
+    pctx.fillStyle = pal.text;
+    pctx.globalAlpha = 0.92;
+    pctx.fillText(footerText, PW / 2, 1396);
+    pctx.restore();
+
+    // 9. Delicate ornamental frame border
+    pctx.save();
+    traceRoundRect(pctx, 32, 32, PW - 64, PH - 64, 24);
+    pctx.strokeStyle = pal.accent;
+    pctx.globalAlpha = 0.30;
+    pctx.lineWidth = 2;
+    pctx.stroke();
+
+    traceRoundRect(pctx, 44, 44, PW - 88, PH - 88, 18);
+    pctx.globalAlpha = 0.14;
+    pctx.lineWidth = 1.2;
+    pctx.stroke();
+    pctx.restore();
+
+    return pCanvas.toDataURL("image/png");
+  }
+
+  let lastPosterDataUrl = "";
+  function openPosterModal() {
+    initAudio();
+    lastPosterDataUrl = generatePosterDataUrl(cfg);
+    document.getElementById("posterImg").src = lastPosterDataUrl;
+    openModal("posterModal");
+  }
+
+  document.getElementById("posterBtn").addEventListener("click", openPosterModal);
+  document.getElementById("letterPosterBtn").addEventListener("click", () => {
+    closeModal("letterModal");
+    openPosterModal();
+  });
+  document.getElementById("sharePosterBtn").addEventListener("click", () => {
+    closeModal("studioModal");
+    openPosterModal();
+  });
+  document.getElementById("downloadPosterBtn").addEventListener("click", () => {
+    if (!lastPosterDataUrl) lastPosterDataUrl = generatePosterDataUrl(cfg);
+    const safeTo = String(cfg.to || "2027").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 12);
+    const a = document.createElement("a");
+    a.href = lastPosterDataUrl;
+    a.download = `2027跨年烟花-${safeTo}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("✅ 高清纪念海报已下载，快发朋友圈吧！");
+  });
+  document.getElementById("posterTipBtn").addEventListener("click", () => {
+    closeModal("posterModal");
+    openModal("tipModal");
+  });
+})();
+</script>
+</body>
+</html>

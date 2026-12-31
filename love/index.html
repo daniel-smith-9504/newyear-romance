@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>星河告白 · 把想说的话飘满宇宙</title>
+<meta name="description" content="Three.js 3D 星光文字与爱心粒子，360° 环绕星空，适合跨年告白与纪念日。">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;
+    font-family:"Noto Serif SC","PingFang SC","Microsoft YaHei",serif;
+    -webkit-user-select:none;user-select:none;touch-action:none;}
+  #threejs-canvas{position:fixed;inset:0;}
+  #threejs-canvas canvas{display:block;}
+  .vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0,0,0,.6) 100%);}
+  .back{
+    position:fixed;left:16px;top:calc(14px + env(safe-area-inset-top));z-index:5;
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;
+    font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:13px;letter-spacing:.1em;
+    color:#ffe6f2;text-decoration:none;
+    background:rgba(40,6,30,.45);border:1px solid rgba(255,170,215,.38);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:background .2s,transform .15s;
+  }
+  .back:hover{background:rgba(80,12,56,.6);}
+  .back:active{transform:scale(.95);}
+
+  .heading{
+    position:fixed;left:0;right:0;top:calc(18px + env(safe-area-inset-top));z-index:3;
+    text-align:center;font-size:13.5px;letter-spacing:.32em;padding-left:.32em;
+    color:#ffd9ec;opacity:.92;pointer-events:none;
+    text-shadow:0 0 16px rgba(255,90,170,.85),0 0 40px rgba(255,40,140,.45);
+  }
+  .sig{
+    position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));z-index:3;
+    text-align:center;font-family:"Noto Sans SC","PingFang SC",sans-serif;
+    font-size:12.5px;letter-spacing:.26em;padding-left:.26em;
+    color:#ffd0e4;opacity:.8;pointer-events:none;
+    text-shadow:0 0 14px rgba(255,90,170,.8);
+  }
+
+  #toggle-music{
+    position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:6;display:none;
+    width:40px;height:40px;align-items:center;justify-content:center;
+    background:rgba(40,6,30,.4);border:1.5px solid rgba(255,170,215,.5);border-radius:50%;
+    cursor:pointer;color:#ffe6f2;padding:0;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:box-shadow .3s,transform .15s;
+  }
+  #toggle-music:active{transform:scale(.93);}
+  #toggle-music.ready{display:flex;}
+  #toggle-music.on{box-shadow:0 0 18px rgba(255,80,180,.8);}
+  #toggle-music.on svg{animation:spin 3s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* 无 WebGL 设备（或极老浏览器）的降级方案：纯 CSS 漂浮文字 */
+  .no-webgl #threejs-canvas{display:none;}
+  .no-webgl body{background:radial-gradient(ellipse at 50% 45%, #4a0f3f 0%, #1c0520 55%, #050008 100%);}
+  .fb-words{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none;}
+  .fb-words span{
+    position:absolute;white-space:nowrap;font-weight:700;color:#ffd7ee;
+    text-shadow:0 0 10px rgba(255,110,200,.9),0 0 28px rgba(255,50,170,.5);
+    animation:fbFloat var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate,
+              fbTwinkle var(--tw,3s) ease-in-out var(--delay,0s) infinite alternate;
+  }
+  .fb-words span:nth-child(3n){color:#ffe9f7;}
+  .fb-words span:nth-child(3n+1){color:#ff9fd9;}
+  @keyframes fbFloat{from{transform:translate(-50%,-50%) translateY(-9px);}to{transform:translate(-50%,-50%) translateY(11px);}}
+  @keyframes fbTwinkle{from{opacity:.4;}to{opacity:.95;}}
+  .fb-tip{
+    position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;
+    text-align:center;font-size:clamp(30px,8vw,56px);font-weight:900;letter-spacing:.1em;
+    color:#fff3fb;pointer-events:none;
+    text-shadow:0 0 16px rgba(255,120,215,1),0 0 48px rgba(255,40,170,.85);
+  }
+  .no-webgl .fb-tip{display:block;}
+</style>
+</head>
+<body>
+
+<div id="threejs-canvas"></div>
+<div class="vignette"></div>
+
+<a class="back" href="../">← 合集</a>
+<button id="toggle-music" aria-label="开关音乐">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V6l10-2v12"/><circle cx="6.6" cy="18" r="2.5"/><circle cx="16.6" cy="16" r="2.5"/>
+  </svg>
+</button>
+
+<div class="heading" id="heading">致 · 特别的你</div>
+<div class="sig" id="sig">拖动屏幕 · 旋转这片只属于你的星空</div>
+
+<!-- 开源 three.js r152 (MIT) -->
+<script src="../vendor/three.min.js"></script>
+<!-- 改造自 yu-anka/Love (MIT) -->
+<script src="script.js"></script>
+</body>
+</html>

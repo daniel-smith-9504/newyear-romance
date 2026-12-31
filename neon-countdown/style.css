@@ -1,0 +1,181 @@
+/* 霓虹跨年倒计时 —— 改造自 ryanchen-dev/Happy-New-Year-Countdown (MIT) */
+@font-face{
+  font-family:"Vibur";
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+  src:url("fonts/vibur.woff2") format("woff2");
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  background:linear-gradient(rgb(0,0,0), rgb(3,4,15));
+  margin:0;overflow:hidden;
+  font-family:"Vibur","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;user-select:none;
+}
+
+#canvas{
+  display:block;
+  position:fixed;inset:0;
+  filter:blur(1px);
+  z-index:0;
+  touch-action:none;
+}
+
+#banner{
+  position:absolute;
+  top:16%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  font-family:"Vibur","Noto Sans SC",cursive;
+  color:#fff;
+  animation:pulsate 1.5s infinite alternate;
+  font-size:max(5vw,48px);
+  z-index:1;
+  font-weight:400;
+  white-space:nowrap;
+  pointer-events:none;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px #bc13fe,
+    0 0 82px #bc13fe,
+    0 0 92px #bc13fe,
+    0 0 102px #bc13fe,
+    0 0 151px #bc13fe;
+}
+
+#label{
+  position:absolute;
+  top:calc(50% - 76px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;
+  letter-spacing:.3em;
+  padding-left:.3em;
+  color:#cfd6ff;
+  white-space:nowrap;
+  pointer-events:none;
+  text-shadow:0 0 12px #5271ff,0 0 24px #bc13fe;
+  transition:opacity .5s;
+}
+
+#timer{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  justify-content:center;
+  color:#fff;
+  font-size:clamp(22px, 5vw, 46px);
+  white-space:nowrap;
+  transition:opacity .5s ease-in-out;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px #bc13fe,
+    0 0 82px #bc13fe,
+    0 0 92px #bc13fe,
+    0 0 102px #bc13fe,
+    0 0 151px #bc13fe;
+  font-family:Avantgarde, "TeX Gyre Adventor", "URW Gothic L", "Noto Sans SC", sans-serif;
+  font-variant-numeric:tabular-nums;
+  animation:pulsate 1.5s infinite alternate;
+  border:0.2rem solid #fff;
+  border-radius:2rem;
+  padding:0.3em 0.8em;
+  backdrop-filter:blur(10px) saturate(180%);
+  -webkit-backdrop-filter:blur(10px) saturate(180%);
+  z-index:1;
+  pointer-events:none;
+  box-shadow:0 0 .2rem #fff,
+             0 0 .2rem #fff,
+             0 0 2rem #5271ff,
+             0 0 0.8rem #5271ff,
+             0 0 2.8rem #bc13fe,
+             inset 0 0 1.3rem #bc13fe;
+}
+#timer.done{
+  font-family:"Vibur","Noto Sans SC",cursive;
+  letter-spacing:.04em;
+  font-size:clamp(22px, 4.4vw, 40px);
+  padding:0.35em 1em;
+}
+
+@keyframes pulsate{
+  0%{
+    text-shadow:
+      0 0 2px #fff,
+      0 0 6px #fff,
+      0 0 10px #fff,
+      0 0 28px #5271ff,
+      0 0 63px #5271ff,
+      0 0 70px #5271ff,
+      0 0 84px #5271ff,
+      0 0 130px #5271ff;
+  }
+  100%{
+    text-shadow:
+      0 0 4px #fff,
+      0 0 11px #fff,
+      0 0 19px #fff,
+      0 0 40px #5271ff,
+      0 0 80px #5271ff,
+      0 0 90px #5271ff,
+      0 0 100px #5271ff,
+      0 0 150px #5271ff;
+  }
+}
+
+.back{
+  position:fixed;left:16px;top:calc(14px + env(safe-area-inset-top));z-index:5;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;
+  font-family:"Noto Sans SC","PingFang SC",sans-serif;font-size:13px;letter-spacing:.1em;
+  color:#eae6ff;text-decoration:none;
+  background:rgba(20,14,50,.45);border:1px solid rgba(200,170,255,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s,transform .15s;
+}
+.back:hover{background:rgba(50,30,110,.6);}
+.back:active{transform:scale(.95);}
+
+.sound-btn{
+  position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:5;
+  width:38px;height:38px;border-radius:50%;padding:0;
+  display:grid;place-items:center;cursor:pointer;position:relative;
+  background:rgba(20,14,50,.45);border:1px solid rgba(200,170,255,.35);
+  color:#eae6ff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:box-shadow .3s,transform .15s;
+}
+.sound-btn:active{transform:scale(.93);}
+.sound-btn .slash{
+  position:absolute;width:60%;height:1.6px;border-radius:2px;background:currentColor;
+  transform:rotate(-45deg);transition:opacity .2s;
+}
+.sound-btn.on .slash{opacity:0;}
+.sound-btn.on{box-shadow:0 0 16px rgba(188,19,254,.85);}
+
+#hint{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:2;font-family:"Noto Sans SC","PingFang SC",sans-serif;
+  font-size:12.5px;letter-spacing:.24em;padding-left:.24em;white-space:nowrap;
+  color:#cfd6ff;opacity:.6;pointer-events:none;
+  text-shadow:0 0 10px #5271ff;
+}
+
+@media (max-width:480px){
+  #banner{top:15%;font-size:min(11vw,52px);}
+  #label{top:calc(50% - 64px);font-size:12.5px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  #banner,#timer{animation-duration:0.001s;}
+}

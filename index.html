@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05061a">
+<title>跨年 · 浪漫 合集</title>
+<meta name="description" content="跨年与浪漫主题网页合集：时光隧道倒计时、烟花秀、霓虹倒计时、星河告白。">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;min-height:100%;}
+body{
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(110,80,255,.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(255,70,170,.22) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 10% 100%, rgba(60,150,255,.20) 0%, transparent 65%),
+    linear-gradient(180deg,#070a24 0%,#05061a 45%,#0b0518 100%);
+  color:#eef2ff;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  min-height:100dvh;overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 40px;}
+
+/* 顶部标题 */
+.hero{text-align:center;margin-bottom:clamp(26px,5vh,48px);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.35em;padding-left:.35em;
+  color:#b8c7ff;opacity:.9;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#8fa6ff);}
+.eyebrow::before{transform:scaleX(-1);}
+.hero h1{
+  margin:14px 0 10px;font-family:"Noto Serif SC","PingFang SC",serif;font-weight:900;
+  font-size:clamp(42px,9vw,76px);letter-spacing:.12em;line-height:1.1;
+  background:linear-gradient(105deg,#bfe6ff 0%,#ffffff 28%,#ffd2f0 55%,#c8b3ff 80%,#9fd6ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(130,150,255,.45));
+}
+.hero .sub{margin:0;font-size:clamp(14px,2.4vw,17px);letter-spacing:.22em;color:#c3cdf5;opacity:.88;}
+.cd{
+  margin:22px auto 0;display:inline-flex;gap:10px;align-items:stretch;
+  padding:10px 14px;border-radius:18px;
+  background:rgba(20,28,72,.45);border:1px solid rgba(150,175,255,.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 34px rgba(10,14,50,.45);
+}
+.cd .unit{min-width:64px;padding:2px 6px;text-align:center;}
+.cd .num{
+  display:block;font-family:"Noto Serif SC",Georgia,serif;font-weight:700;
+  font-size:clamp(22px,4.6vw,30px);line-height:1.15;color:#fff;
+  text-shadow:0 0 14px rgba(140,170,255,.75);font-variant-numeric:tabular-nums;
+}
+.cd .lab{display:block;font-size:11px;letter-spacing:.24em;padding-left:.24em;color:#9fb0e8;}
+.cd .sep{width:1px;background:linear-gradient(180deg,transparent,rgba(150,175,255,.35),transparent);}
+.cd.done .num{font-size:clamp(18px,4vw,24px);letter-spacing:.08em;padding:2px 10px;}
+
+/* 卡片网格 */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+@media (max-width:720px){.grid{grid-template-columns:1fr;gap:14px;}}
+
+.card{
+  position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden;
+  border-radius:22px;padding:24px 24px 22px;min-height:200px;
+  background:linear-gradient(160deg,rgba(24,32,80,.72),rgba(10,14,40,.82));
+  border:1px solid rgba(160,185,255,.16);
+  box-shadow:0 16px 44px rgba(4,6,24,.5);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+  isolation:isolate;
+}
+.card::before{
+  content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 0%,var(--c1) 0%,transparent 70%);
+  opacity:.55;transition:opacity .28s;
+}
+.card::after{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c2),transparent);opacity:.8;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--c3);box-shadow:0 24px 60px rgba(4,6,24,.65),0 0 0 1px var(--c3);}
+.card:hover::before{opacity:.85;}
+.card:active{transform:translateY(-1px) scale(.99);}
+.card-tag{
+  display:inline-block;font-size:12px;letter-spacing:.2em;padding:4px 10px 4px 12px;border-radius:999px;
+  color:var(--c2);background:rgba(255,255,255,.05);border:1px solid var(--c3);
+}
+.card h2{
+  margin:16px 0 8px;font-family:"Noto Serif SC","PingFang SC",serif;font-weight:700;
+  font-size:clamp(24px,4vw,30px);letter-spacing:.1em;color:#fff;
+  text-shadow:0 0 18px var(--c1);
+}
+.card p{margin:0 0 20px;font-size:14px;line-height:1.75;color:#b9c4ea;}
+.card .go{
+  position:absolute;right:22px;bottom:20px;font-size:13px;letter-spacing:.14em;color:var(--c2);
+  display:inline-flex;align-items:center;gap:6px;transition:gap .25s;
+}
+.card:hover .go{gap:11px;}
+.card .go i{font-style:normal;}
+
+.c-blue{--c1:rgba(70,150,255,.55);--c2:#9fd2ff;--c3:rgba(120,190,255,.45);}
+.c-violet{--c1:rgba(160,90,255,.5);--c2:#d9b8ff;--c3:rgba(190,150,255,.45);}
+.c-pink{--c1:rgba(255,80,190,.42);--c2:#ffb0e3;--c3:rgba(255,150,220,.42);}
+.c-rose{--c1:rgba(255,90,130,.42);--c2:#ffb3c6;--c3:rgba(255,150,175,.42);}
+
+/* 页脚 */
+footer{
+  margin-top:34px;text-align:center;font-size:12.5px;line-height:2;color:#8b98c8;letter-spacing:.04em;
+}
+footer a{color:#a9bbf5;text-decoration:none;border-bottom:1px dotted rgba(170,190,255,.35);}
+footer a:hover{color:#fff;}
+footer .dot{margin:0 8px;opacity:.4;}
+.tip{
+  margin-top:16px;display:inline-block;font-size:12px;color:#9aa8d8;
+  padding:6px 14px;border-radius:999px;border:1px dashed rgba(150,175,255,.25);background:rgba(16,22,58,.35);
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">跨年 · 浪漫</div>
+    <h1>把最好的祝福<br>送给最重要的人</h1>
+    <p class="sub">新年倒计时 · 烟花 · 星河 · 告白，都是为你准备的</p>
+    <div class="cd" id="cd" aria-live="polite">
+      <div class="unit"><span class="num" id="cdD">--</span><span class="lab">天</span></div>
+      <div class="sep"></div>
+      <div class="unit"><span class="num" id="cdH">--</span><span class="lab">时</span></div>
+      <div class="sep"></div>
+      <div class="unit"><span class="num" id="cdM">--</span><span class="lab">分</span></div>
+      <div class="sep"></div>
+      <div class="unit"><span class="num" id="cdS">--</span><span class="lab">秒</span></div>
+    </div>
+  </header>
+
+  <section class="grid">
+    <a class="card c-blue" href="./tunnel/">
+      <span class="card-tag">跨年 · 倒计时</span>
+      <h2>时光隧道</h2>
+      <p>3 · 2 · 1 倒计时点亮新年，环形祝福语 + 蓝调星河隧道，还能在「修改内容」里换成你的专属祝福与落款。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+
+    <a class="card c-violet" href="./fireworks/">
+      <span class="card-tag">烟花 · 全屏</span>
+      <h2>烟花秀</h2>
+      <p>开源 fireworks-js 驱动的全屏烟花，自动升空绽放；轻触屏幕，还会在指尖炸开新年的彩带与祝福。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+
+    <a class="card c-pink" href="./neon-countdown/">
+      <span class="card-tag">霓虹 · 跨年</span>
+      <h2>霓虹倒计时</h2>
+      <p>复古霓虹灯牌配实时跨年倒计时，漫天烟花在身后绽放，零点一到自动变成新年祝福。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+
+    <a class="card c-rose" href="./love/">
+      <span class="card-tag">浪漫 · 告白</span>
+      <h2>星河告白</h2>
+      <p>Three.js 打造的 360° 环绕文字星空、下坠的爱心与流星，可以拖拽旋转，把想说的话飘满整个宇宙。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+  </section>
+
+  <footer>
+    基于开源项目构建
+    <span class="dot">·</span><a href="https://github.com/crashmax-dev/fireworks-js" target="_blank" rel="noopener">fireworks-js</a>
+    <span class="dot">·</span><a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener">canvas-confetti</a>
+    <span class="dot">·</span><a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">three.js</a>
+    <span class="dot">·</span><a href="https://github.com/yu-anka/Love" target="_blank" rel="noopener">Love</a>
+    <span class="dot">·</span><a href="https://github.com/ryanchen-dev/Happy-New-Year-Countdown" target="_blank" rel="noopener">Happy-New-Year-Countdown</a>
+    <br>
+    <span class="tip">纯静态站点 · 可直接部署到 Cloudflare Pages</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============ 距离下一个新年的倒计时 ============ */
+  function nextNewYear(){
+    var now = new Date();
+    var y = now.getFullYear();
+    var target = new Date(y, 0, 1, 0, 0, 0);
+    if (now.getTime() >= target.getTime()) target = new Date(y + 1, 0, 1, 0, 0, 0);
+    return target;
+  }
+  var target = nextNewYear();
+  var cd = document.getElementById('cd');
+  var cdD = document.getElementById('cdD'), cdH = document.getElementById('cdH'),
+      cdM = document.getElementById('cdM'), cdS = document.getElementById('cdS');
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = target.getTime() - Date.now();
+    if (diff <= 0){
+      cd.classList.add('done');
+      cd.innerHTML = '<div class="unit"><span class="num">' + target.getFullYear() + ' · 新年快乐</span></div>';
+      clearInterval(timer);
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    cdD.textContent = d; cdH.textContent = pad(h); cdM.textContent = pad(m); cdS.textContent = pad(s);
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+
+  /* ============ 星空背景 ============ */
+  var canvas = document.getElementById('sky');
+  var ctx = canvas.getContext('2d');
+  var w = 0, h = 0, stars = [], shooting = [];
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    var n = Math.round(w * h / 5200);
+    for (var i = 0; i < n; i++){
+      stars.push({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.3 + 0.3,
+        a: Math.random() * 0.6 + 0.25,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.0006 + Math.random() * 0.0016
+      });
+    }
+  }
+
+  function spawnShooting(){
+    shooting.push({
+      x: Math.random() * w * 0.8 + w * 0.1,
+      y: Math.random() * h * 0.35,
+      vx: -(2.4 + Math.random() * 2.2),
+      vy: (1.2 + Math.random() * 1.1),
+      life: 0, max: 70 + Math.random() * 30
+    });
+  }
+
+  var last = 0;
+  function loop(now){
+    requestAnimationFrame(loop);
+    if (document.hidden || !w) return;
+    var dt = Math.min((now - last) || 16, 50); last = now;
+    var k = dt / 16.67;
+    ctx.clearRect(0, 0, w, h);
+
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      var tw = 0.55 + 0.45 * Math.sin(now * s.sp + s.ph);
+      ctx.globalAlpha = s.a * tw;
+      ctx.fillStyle = '#dfe7ff';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    if (Math.random() < 0.006 && shooting.length < 3) spawnShooting();
+    for (var j = shooting.length - 1; j >= 0; j--){
+      var sh = shooting[j];
+      sh.life += k;
+      sh.x += sh.vx * k; sh.y += sh.vy * k;
+      var t = sh.life / sh.max;
+      if (t >= 1){ shooting.splice(j, 1); continue; }
+      var tailX = sh.x - sh.vx * 7, tailY = sh.y - sh.vy * 7;
+      var g = ctx.createLinearGradient(tailX, tailY, sh.x, sh.y);
+      g.addColorStop(0, 'rgba(190,220,255,0)');
+      g.addColorStop(1, 'rgba(230,240,255,' + (1 - t).toFixed(2) + ')');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.7;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(tailX, tailY); ctx.lineTo(sh.x, sh.y); ctx.stroke();
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

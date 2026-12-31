@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05061a">
 <title>跨年 · 浪漫 合集</title>
-<meta name="description" content="跨年与浪漫主题网页合集：时光隧道倒计时、烟花秀、霓虹倒计时、星河告白。">
+<meta name="description" content="跨年与浪漫主题网页合集：跨年倒计时、烟花秀、愿望清单、情书、爱心代码、便签墙、祝福气泡等 13 个静态小页面。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
@@ -125,7 +125,7 @@ footer .dot{margin:0 8px;opacity:.4;}
   <header class="hero">
     <div class="eyebrow">跨年 · 浪漫</div>
     <h1>把最好的祝福<br>送给最重要的人</h1>
-    <p class="sub">新年倒计时 · 烟花 · 星河 · 告白，都是为你准备的</p>
+    <p class="sub">13 个跨年与浪漫小页面 · 送给你最重要的人</p>
     <div class="cd" id="cd" aria-live="polite">
       <div class="unit"><span class="num" id="cdD">--</span><span class="lab">天</span></div>
       <div class="sep"></div>
@@ -138,28 +138,79 @@ footer .dot{margin:0 8px;opacity:.4;}
   </header>
 
   <section class="grid">
-    <a class="card c-blue" href="./tunnel/">
-      <span class="card-tag">跨年 · 倒计时</span>
-      <h2>时光隧道</h2>
-      <p>3 · 2 · 1 倒计时点亮新年，环形祝福语 + 蓝调星河隧道，还能在「修改内容」里换成你的专属祝福与落款。</p>
-      <span class="go"><i>进入</i> →</span>
-    </a>
-
     <a class="card c-violet" href="./fireworks/">
       <span class="card-tag">烟花 · 全屏</span>
       <h2>烟花秀</h2>
       <p>开源 fireworks-js 驱动的全屏烟花，自动升空绽放；轻触屏幕，还会在指尖炸开新年的彩带与祝福。</p>
       <span class="go"><i>进入</i> →</span>
     </a>
-
+    <a class="card c-blue" href="./countdown-fireworks/">
+      <span class="card-tag">跨年 · 倒计时</span>
+      <h2>烟花之夜</h2>
+      <p>城市夜景之上，天 / 时 / 分 / 秒实时倒数，烟花一刻不停；零点一到自动换成 HAPPY NEW YEAR。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
     <a class="card c-pink" href="./neon-countdown/">
       <span class="card-tag">霓虹 · 跨年</span>
       <h2>霓虹倒计时</h2>
       <p>复古霓虹灯牌配实时跨年倒计时，漫天烟花在身后绽放，零点一到自动变成新年祝福。</p>
       <span class="go"><i>进入</i> →</span>
     </a>
-
-    <a class="card c-rose" href="./love/">
+    <a class="card c-rose" href="./wish-board/">
+      <span class="card-tag">跨年 · 仪式感</span>
+      <h2>新年愿望清单</h2>
+      <p>倒计时最后 12 秒还有「吞葡萄」跨年仪式，零点后进入愿望板：写下的新年愿望存在本地，还能一键存成图片。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-pink" href="./word-love/">
+      <span class="card-tag">浪漫 · 爱心代码</span>
+      <h2>爱心代码</h2>
+      <p>3 · 2 · 1 粒子倒计时拼出爱心，粉色字符雨（LOVE / 新年快乐）落下，最后汇成一颗跳动的粒子爱心。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-rose" href="./bubble-hearts/">
+      <span class="card-tag">浪漫 · 互动</span>
+      <h2>心动泡泡</h2>
+      <p>直播间同款点赞爱心：一颗颗小心心从屏幕底部冒泡升起，点一下屏幕就为你连发好几颗。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-blue" href="./love-notes/">
+      <span class="card-tag">浪漫 · 便签</span>
+      <h2>写给你的便签</h2>
+      <p>一张张彩色便签不停冒出来，写满关心和新年祝福，可以拖动、最小化，也能点开仔细看。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-pink" href="./flower-heart/">
+      <span class="card-tag">浪漫 · 心花怒放</span>
+      <h2>心花怒放</h2>
+      <p>用「爱、喜欢、思念」拼成一颗心，点一下「绽放爱意」，整颗心炸成漫天鲜花。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-violet" href="./heart-words/">
+      <span class="card-tag">浪漫 · 文字雨</span>
+      <h2>来自计算机系的浪漫</h2>
+      <p>一颗由代码拼成的粉红爱心，满屏飘着「来自计算机代码的浪漫」，是程序员式的直白喜欢。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-blue" href="./love-matrix/">
+      <span class="card-tag">浪漫 · 字符雨</span>
+      <h2>字符雨里的心动</h2>
+      <p>满屏 LOVE 字符雨落下，汇成一颗跳动的粉色爱心，中间写着「我永远为你着迷」。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-violet" href="./snow-heart/">
+      <span class="card-tag">浪漫 · 祝福气泡</span>
+      <h2>新年祝福气泡</h2>
+      <p>五颜六色的祝福气泡飞成一颗爱心，点一下让雪花爱心「碎裂」成漫天祝福，还有细细的飘雪。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-rose" href="./love-letter/">
+      <span class="card-tag">浪漫 · 情书</span>
+      <h2>一封特别的信</h2>
+      <p>先收到一只红色信封，拆开后是一封用打字机一个字一个字写给你的新年情书，爱心轻轻落下。</p>
+      <span class="go"><i>进入</i> →</span>
+    </a>
+    <a class="card c-violet" href="./love/">
       <span class="card-tag">浪漫 · 告白</span>
       <h2>星河告白</h2>
       <p>Three.js 打造的 360° 环绕文字星空、下坠的爱心与流星，可以拖拽旋转，把想说的话飘满整个宇宙。</p>
@@ -168,14 +219,21 @@ footer .dot{margin:0 8px;opacity:.4;}
   </section>
 
   <footer>
-    基于开源项目构建
-    <span class="dot">·</span><a href="https://github.com/crashmax-dev/fireworks-js" target="_blank" rel="noopener">fireworks-js</a>
+    基于以下开源项目改编（均为 MIT 许可）
+    <br>
+    <a href="https://github.com/crashmax-dev/fireworks-js" target="_blank" rel="noopener">fireworks-js</a>
     <span class="dot">·</span><a href="https://github.com/catdad/canvas-confetti" target="_blank" rel="noopener">canvas-confetti</a>
     <span class="dot">·</span><a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">three.js</a>
     <span class="dot">·</span><a href="https://github.com/yu-anka/Love" target="_blank" rel="noopener">Love</a>
     <span class="dot">·</span><a href="https://github.com/ryanchen-dev/Happy-New-Year-Countdown" target="_blank" rel="noopener">Happy-New-Year-Countdown</a>
+    <span class="dot">·</span><a href="https://github.com/trananhtuat/new-year-countdown-fireworks" target="_blank" rel="noopener">new-year-countdown-fireworks</a>
+    <span class="dot">·</span><a href="https://github.com/cscscs006/happy-new-year" target="_blank" rel="noopener">happy-new-year</a>
+    <span class="dot">·</span><a href="https://github.com/FIQTOR/Word-Love-Code" target="_blank" rel="noopener">Word-Love-Code</a>
+    <span class="dot">·</span><a href="https://github.com/lixinliang/bubble-hearts" target="_blank" rel="noopener">bubble-hearts</a>
+    <span class="dot">·</span><a href="https://github.com/mafeng166/romance-main" target="_blank" rel="noopener">romance-main</a>
+    <span class="dot">·</span><a href="https://github.com/as7748/ForMyLove" target="_blank" rel="noopener">ForMyLove</a>
     <br>
-    <span class="tip">纯静态站点 · 可直接部署到 Cloudflare Pages</span>
+    <span class="tip">纯静态站点 · 已部署到 Cloudflare Pages</span>
   </footer>
 </main>
 

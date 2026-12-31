@@ -1,0 +1,116 @@
+:root {
+    --txt-color: #fff;
+    --timer-box-bg: #1c2451;
+    --timer-box-txt-bg: #085391;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    color: var(--txt-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+.fireworks-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-position: bottom left;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.content-wrapper {
+    z-index: 99;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    font-size: 3rem;
+    font-weight: 300;
+}
+
+.year {
+    font-size: 15rem;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer > * ~ * {
+    margin-left: 4rem;
+}
+
+.timer-box {
+    background-color: var(--timer-box-bg);
+}
+
+.timer-box__count {
+    --size: 10rem;
+    width: var(--size);
+    height: var(--size);
+    display: grid;
+    place-items: center;
+}
+
+.timer-box__count > span {
+    font-size: 5rem;
+    font-weight: 500;
+}
+
+.timer-box__text {
+    display: grid;
+    place-items: center;
+    background-color: var(--timer-box-txt-bg);
+    padding: 1rem 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+@media only screen and (max-width: 1200px) {
+    html {
+        font-size: 60%;
+    }
+}
+
+@media only screen and (max-width: 700px) {
+    html {
+        font-size: 40%;
+    }
+}
+/* —— 中文排版与返回入口 —— */
+body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+.content-wrapper { text-align: center; }
+.year { font-family: 'Poppins', 'DIN Alternate', 'Bahnschrift', system-ui, sans-serif; letter-spacing: .04em; text-shadow: 0 0 40px rgba(120, 180, 255, .55); }
+.header { letter-spacing: .12em; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); }
+.timer-box { border-radius: 10px; overflow: hidden; box-shadow: 0 12px 34px rgba(0, 0, 0, .35); }
+.back-home {
+    position: fixed; left: 16px; top: 16px; z-index: 999;
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(10, 16, 42, .55); color: #fff; text-decoration: none;
+    font-size: 14px; letter-spacing: .04em; border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(6px); font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.back-home:hover { background: rgba(10, 16, 42, .85); }

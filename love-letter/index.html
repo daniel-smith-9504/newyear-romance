@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>一封特别的信 · 写给 2027 的你</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .back-home{position:fixed;left:16px;top:16px;z-index:2147483000;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.32);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.04em;border:1px solid rgba(0,0,0,.12);backdrop-filter:blur(6px);font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.2}
+        .back-home:hover{background:rgba(0,0,0,.6)}
+        .credit{position:fixed;right:14px;bottom:12px;z-index:2147483000;color:rgba(120,80,95,.6);font-size:12px;text-decoration:none;font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+    </style>
+</head>
+<body>
+    <audio id="bgm" loop preload="auto">
+        <source src="assets/audio/love_song.mp3" type="audio/mpeg">
+        您的浏览器不支持 HTML5 Audio 标签。
+    </audio>
+
+    <div id="envelope-container">
+        <div class="envelope">
+            <div class="cover"></div>
+            <div class="letter-preview">To: 最特别的你</div>
+            <div class="heart-seal">点击开启 ❤️</div>
+        </div>
+    </div>
+
+    <div id="letter-container" style="opacity: 0; display: none;">
+        <div class="letter-content">
+            <h2 id="nickname"></h2>
+            
+            <div id="text-area"></div> 
+            
+            <div class="signature-area">
+                <p id="signature"></p> <p id="date"></p>      </div>
+        </div>
+    </div>
+
+    <div id="particles"></div>
+
+    <script src="assets/js/script.js"></script>
+    <a href="../" class="back-home">← 全部作品</a>
+    <a class="credit" href="https://github.com/as7748/ForMyLove" target="_blank" rel="noopener">改编自 ForMyLove · MIT</a>
+</body>
+</html>
